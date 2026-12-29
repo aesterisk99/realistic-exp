@@ -122,7 +122,7 @@ button.full{width:100%}
 .back-button{margin-bottom:17px}
 .hidden{display:none!important}
 
-/* PROFILE COVER AND OVERLAPPING AVATAR */
+/* PROFILE COVER */
 .profile-cover{
   height:165px;width:100%;position:relative;
   background:linear-gradient(120deg,#123c30,#276d50,#162a24);
@@ -147,6 +147,41 @@ button.full{width:100%}
 .profile-headline{margin:0 0 6px;color:var(--muted)}
 .profile-location{font-size:12px;color:var(--muted);margin:0}
 
+/* PROFILE SETTINGS */
+.profile-actions{
+  display:flex;gap:8px;flex-wrap:wrap;margin-top:14px
+}
+.settings-panel{
+  border:1px solid var(--border);
+  background:var(--panel);border-radius:16px;
+  padding:16px;margin-bottom:15px
+}
+.settings-heading{
+  display:flex;align-items:center;
+  justify-content:space-between;gap:10px
+}
+.settings-heading h2{margin:0}
+.settings-toggle{
+  width:100%;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;
+  padding:13px;background:var(--panel2);
+  border:1px solid var(--border);border-radius:11px;
+  color:var(--text);text-align:left;font-weight:bold
+}
+.settings-toggle .chevron{
+  transition:transform .2s ease;font-size:17px
+}
+.settings-toggle.open .chevron{transform:rotate(180deg)}
+.privacy-content{
+  padding-top:12px
+}
+.privacy-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:10px 0;border-bottom:1px solid var(--border)
+}
+.privacy-row:last-child{border:0}
+.privacy-row select{width:120px;padding:8px}
+
 /* PROFILE GRID */
 .profile-layout-tools{
   display:flex;align-items:center;justify-content:space-between;
@@ -164,7 +199,9 @@ button.full{width:100%}
 .profile-card{
   min-width:0;background:var(--panel);
   border:1px solid var(--border);border-radius:15px;
-  padding:14px;overflow:hidden
+  padding:14px;overflow:hidden;position:relative;
+  transition:transform .15s,border-color .15s,opacity .15s;
+  touch-action:pan-y
 }
 .profile-card h3{
   font-size:15px;margin:0 0 10px
@@ -186,36 +223,57 @@ button.full{width:100%}
 }
 .profile-card-tools{
   display:flex;justify-content:space-between;
-  align-items:center;gap:5px;margin-bottom:10px;
-  padding-bottom:8px;border-bottom:1px solid var(--border)
+  align-items:center;gap:7px;margin-bottom:10px;
+  padding-bottom:9px;border-bottom:1px solid var(--border)
 }
 .profile-card-tools span{
   font-size:10px;color:var(--muted)
 }
-.profile-card-tools button{
+.drag-handle{
+  display:flex;align-items:center;justify-content:center;
+  width:36px;height:32px;border-radius:8px;
   background:var(--panel2);border:1px solid var(--border);
-  color:var(--text);border-radius:6px;
-  padding:5px 7px;font-size:11px
+  color:var(--text);font-size:19px;
+  cursor:grab;touch-action:none;
+  user-select:none
 }
-.profile-card-tools select{
-  width:auto;padding:5px 6px;font-size:10px;
-  border-radius:7px
+.drag-handle:active{cursor:grabbing}
+.profile-grid:not(.editing) .profile-card-tools,
+.profile-grid:not(.editing) .resize-handle{display:none}
+.profile-grid.editing .profile-card{
+  border-style:dashed
 }
-.profile-grid:not(.editing) .profile-card-tools{display:none}
-.profile-grid.editing .profile-card{border-style:dashed}
-.profile-grid.editing .profile-card-tools{display:flex}
+.profile-grid.editing .profile-card.dragging{
+  opacity:.35;border:2px dashed var(--accent)
+}
+.profile-grid.editing .profile-card.drop-target{
+  outline:2px solid var(--accent);
+  outline-offset:2px
+}
+.resize-handle{
+  position:absolute;right:5px;bottom:5px;
+  width:28px;height:28px;border-radius:8px;
+  background:var(--accent);color:#092017;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:bold;
+  cursor:ew-resize;touch-action:none;
+  user-select:none
+}
 .profile-edit-note{
   background:var(--panel2);border-radius:10px;
   padding:11px;font-size:12px;color:var(--muted);
   margin-bottom:12px;line-height:1.5
 }
-.privacy-row{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;padding:10px 0;border-bottom:1px solid var(--border)
-}
-.privacy-row:last-child{border:0}
-.privacy-row select{width:120px;padding:8px}
 .empty{color:var(--muted);font-size:13px}
+
+@media(max-width:480px){
+  .profile-grid{gap:7px}
+  .profile-card{padding:10px}
+  .profile-card h3{font-size:13px}
+  .profile-card p{font-size:12px}
+  .profile-card .stat-value{font-size:18px}
+  .resize-handle{width:25px;height:25px}
+}
 </style>
 </head>
 
@@ -357,8 +415,39 @@ button.full{width:100%}
           <p class="profile-location" id="viewLocation"></p>
         </div>
       </div>
-      <div style="margin-top:14px">
+      <div class="profile-actions">
         <button class="secondary" onclick="editProfile()">Edit Profile</button>
+        <button class="secondary" onclick="toggleProfileSettings()">⚙ Profile Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE SETTINGS -->
+  <div id="profileSettingsPanel" class="settings-panel hidden">
+    <div class="settings-heading">
+      <h2>⚙ Profile Settings</h2>
+      <button class="secondary" onclick="toggleProfileSettings()">Close</button>
+    </div>
+
+    <p class="small" style="margin-top:10px">
+      Manage your profile preferences and privacy.
+    </p>
+
+    <div style="margin-top:15px">
+      <button id="privacyToggle" class="settings-toggle"
+              onclick="togglePrivacyPanel()">
+        <span>🔒 Privacy Settings</span>
+        <span class="chevron">⌄</span>
+      </button>
+
+      <div id="privacyContent" class="privacy-content hidden">
+        <p class="small">
+          Choose which sections are visible in your profile experience.
+        </p>
+        <div id="privacyControls"></div>
+        <p class="small" style="margin-top:12px">
+          Your profile is stored on this device. Public visibility does not publish it online.
+        </p>
       </div>
     </div>
   </div>
@@ -372,7 +461,7 @@ button.full{width:100%}
 
     <div id="layoutTools" class="hidden">
       <div class="profile-edit-note">
-        Resize each card using its column selector. Use the arrows to move cards left or right. A row can hold up to four columns.
+        Touch and hold the grip handle to move a card. Drag the bottom-right handle to resize it. You can use up to four columns per row.
       </div>
       <div class="profile-layout-tools">
         <label class="small">Grid columns per row</label>
@@ -386,16 +475,6 @@ button.full{width:100%}
     </div>
 
     <div id="profileGrid" class="profile-grid"></div>
-  </div>
-
-  <!-- PRIVACY -->
-  <div class="panel">
-    <div class="section-heading"><h2>Privacy Settings</h2></div>
-    <p class="small">Choose which sections are visible in your profile experience.</p>
-    <div id="privacyControls"></div>
-    <p class="small" style="margin-top:12px">
-      Your profile is stored on this device. Public visibility does not publish it online.
-    </p>
   </div>
 
 </div>
@@ -479,11 +558,13 @@ const KEY_PROFILE="life_exp_profile_data";
 const KEY_CARDS="life_exp_custom_cards";
 const KEY_LOGIN="life_exp_logged_in";
 const KEY_THEME="life_exp_theme";
+const KEY_PRIVACY_OPEN="life_exp_privacy_open";
 
 let selectedAvatar="male";
 let editorReturn="dashboard";
 let coverColour=0;
 let layoutEditing=false;
+let dragState=null;
 
 const defaultPrivacy={
   name:"Private",headline:"Private",bio:"Private",
@@ -517,7 +598,9 @@ function getProfile(){
       ...defaultProfile,
       ...saved,
       privacy:{...defaultPrivacy,...(saved.privacy||{})},
-      cardOrder:saved.cardOrder||defaultProfile.cardOrder,
+      cardOrder:Array.isArray(saved.cardOrder)
+        ?saved.cardOrder.filter(k=>profileSections[k])
+        :[...defaultProfile.cardOrder],
       cardSizes:{...defaultProfile.cardSizes,...(saved.cardSizes||{})}
     };
   }catch(e){return {...defaultProfile}}
@@ -657,8 +740,30 @@ function avatarEmoji(value){
 }
 function openProfile(){
   layoutEditing=false;
+  document.getElementById("layoutTools").classList.add("hidden");
+  document.getElementById("layoutButton").textContent="Customize";
   renderProfile();
   showScreen("publicProfileScreen");
+}
+
+/* PROFILE SETTINGS */
+function toggleProfileSettings(){
+  const panel=document.getElementById("profileSettingsPanel");
+  panel.classList.toggle("hidden");
+}
+function togglePrivacyPanel(){
+  const content=document.getElementById("privacyContent");
+  const button=document.getElementById("privacyToggle");
+  const opening=content.classList.contains("hidden");
+
+  content.classList.toggle("hidden",!opening);
+  button.classList.toggle("open",opening);
+  localStorage.setItem(KEY_PRIVACY_OPEN,opening?"true":"false");
+}
+function restorePrivacyPanel(){
+  const isOpen=localStorage.getItem(KEY_PRIVACY_OPEN)==="true";
+  document.getElementById("privacyContent").classList.toggle("hidden",!isOpen);
+  document.getElementById("privacyToggle").classList.toggle("open",isOpen);
 }
 
 /* PROFILE GRID */
@@ -694,36 +799,149 @@ function changeCardSize(key,value){
   saveProfileData(p);
   renderProfileGrid();
 }
-function makeCardTools(key,p){
+
+/* DRAG TO MOVE */
+function startCardDrag(event,key,card){
+  if(!layoutEditing)return;
+  if(event.button!==undefined&&event.button!==0)return;
+
+  event.preventDefault();
+
+  dragState={
+    type:"move",
+    key,
+    card,
+    startX:event.clientX,
+    startY:event.clientY,
+    moved:false
+  };
+
+  card.classList.add("dragging");
+
+  document.addEventListener("pointermove",handleCardPointerMove);
+  document.addEventListener("pointerup",finishCardPointer);
+  document.addEventListener("pointercancel",finishCardPointer);
+}
+function handleCardPointerMove(event){
+  if(!dragState)return;
+
+  if(dragState.type==="move"){
+    const dx=Math.abs(event.clientX-dragState.startX);
+    const dy=Math.abs(event.clientY-dragState.startY);
+
+    if(dx+dy>8)dragState.moved=true;
+    if(!dragState.moved)return;
+
+    const under=document.elementFromPoint(event.clientX,event.clientY);
+    const target=under?under.closest(".profile-card"):null;
+
+    document.querySelectorAll(".profile-card").forEach(c=>{
+      c.classList.remove("drop-target");
+    });
+
+    if(target&&target!==dragState.card){
+      target.classList.add("drop-target");
+    }
+  }
+
+  if(dragState.type==="resize"){
+    const grid=document.getElementById("profileGrid");
+    const columns=Number(getProfile().columns)||2;
+    const gap=parseFloat(getComputedStyle(grid).columnGap)||10;
+    const cellWidth=(grid.clientWidth-gap*(columns-1))/columns;
+    const delta=event.clientX-dragState.startX;
+    const change=Math.round(delta/(cellWidth+gap));
+    const next=Math.max(1,Math.min(columns,dragState.startSize+change));
+
+    dragState.card.style.gridColumn="span "+next;
+    dragState.card.dataset.previewSize=next;
+  }
+}
+function finishCardPointer(event){
+  if(!dragState)return;
+
+  const state=dragState;
+
+  if(state.type==="move"&&state.moved){
+    const under=document.elementFromPoint(event.clientX,event.clientY);
+    const target=under?under.closest(".profile-card"):null;
+
+    if(target&&target!==state.card){
+      const from=state.key;
+      const to=target.dataset.key;
+
+      if(to&&from!==to){
+        const p=getProfile();
+        const order=[...p.cardOrder];
+        const oldIndex=order.indexOf(from);
+        const newIndex=order.indexOf(to);
+
+        if(oldIndex!==-1&&newIndex!==-1){
+          order.splice(oldIndex,1);
+          order.splice(newIndex,0,from);
+          p.cardOrder=order;
+          saveProfileData(p);
+        }
+      }
+    }
+  }
+
+  if(state.type==="resize"){
+    const size=Number(state.card.dataset.previewSize)||state.startSize;
+    const p=getProfile();
+    p.cardSizes[state.key]=size;
+    saveProfileData(p);
+  }
+
+  dragState=null;
+  document.removeEventListener("pointermove",handleCardPointerMove);
+  document.removeEventListener("pointerup",finishCardPointer);
+  document.removeEventListener("pointercancel",finishCardPointer);
+
+  renderProfileGrid();
+}
+
+/* DRAG TO RESIZE */
+function startCardResize(event,key,card){
+  if(!layoutEditing)return;
+  event.preventDefault();
+  event.stopPropagation();
+
+  const p=getProfile();
+  const columns=Math.max(1,Math.min(4,Number(p.columns)||2));
+
+  dragState={
+    type:"resize",
+    key,
+    card,
+    startX:event.clientX,
+    startSize:Math.min(columns,Math.max(1,Number(p.cardSizes[key])||1))
+  };
+
+  document.addEventListener("pointermove",handleCardPointerMove);
+  document.addEventListener("pointerup",finishCardPointer);
+  document.addEventListener("pointercancel",finishCardPointer);
+}
+
+function makeCardTools(key){
   const tools=document.createElement("div");
   tools.className="profile-card-tools";
 
   const label=document.createElement("span");
-  label.textContent="Card layout";
+  label.textContent="Hold to move";
   tools.appendChild(label);
 
-  const left=document.createElement("button");
-  left.textContent="←";
-  left.title="Move left";
-  left.onclick=()=>moveProfileCard(key,-1);
+  const grip=document.createElement("button");
+  grip.className="drag-handle";
+  grip.type="button";
+  grip.textContent="⠿";
+  grip.title="Touch and hold to move";
+  grip.setAttribute("aria-label","Drag to move card");
+  grip.addEventListener("pointerdown",event=>{
+    startCardDrag(event,key,tools.closest(".profile-card"));
+  });
 
-  const right=document.createElement("button");
-  right.textContent="→";
-  right.title="Move right";
-  right.onclick=()=>moveProfileCard(key,1);
-
-  const size=document.createElement("select");
-  size.title="Card width";
-  for(let i=1;i<=4;i++){
-    const option=document.createElement("option");
-    option.value=i;
-    option.textContent=i+" col";
-    size.appendChild(option);
-  }
-  size.value=p.cardSizes[key]||profileSections[key].size;
-  size.onchange=()=>changeCardSize(key,size.value);
-
-  tools.append(left,right,size);
+  tools.appendChild(grip);
   return tools;
 }
 function renderProfileGrid(){
@@ -748,9 +966,10 @@ function renderProfileGrid(){
 
     const card=document.createElement("div");
     card.className="profile-card";
+    card.dataset.key=key;
     card.style.gridColumn="span "+size;
 
-    if(layoutEditing)card.appendChild(makeCardTools(key,p));
+    if(layoutEditing)card.appendChild(makeCardTools(key));
 
     const heading=document.createElement("h3");
     heading.textContent=section.title;
@@ -794,6 +1013,20 @@ function renderProfileGrid(){
     }
 
     card.appendChild(content);
+
+    if(layoutEditing){
+      const resize=document.createElement("button");
+      resize.className="resize-handle";
+      resize.type="button";
+      resize.textContent="↔";
+      resize.title="Drag to resize";
+      resize.setAttribute("aria-label","Drag to resize card");
+      resize.addEventListener("pointerdown",event=>{
+        startCardResize(event,key,card);
+      });
+      card.appendChild(resize);
+    }
+
     grid.appendChild(card);
   });
 }
@@ -812,6 +1045,7 @@ function renderProfile(){
 
   renderProfileGrid();
   renderPrivacyControls(privacy);
+  restorePrivacyPanel();
 }
 function renderPrivacyControls(privacy){
   const labels={
@@ -924,12 +1158,13 @@ function renderCustomCards(){
     const remove=document.createElement("button");
     remove.className="delete-card";
     remove.textContent="Delete";
-    remove.addEventListener("click",()=>deleteCustomCard(card.id));
+    remove.addEventListener("click",event=>{
+      event.stopPropagation();
+      deleteCustomCard(card.id);
+    });
 
     wrapper.append(icon,title,description,remove);
-    wrapper.addEventListener("click",e=>{
-      if(e.target!==remove)openSection(card.title);
-    });
+    wrapper.addEventListener("click",()=>openSection(card.title));
     host.appendChild(wrapper);
   });
 }
