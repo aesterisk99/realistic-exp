@@ -1,5 +1,357 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="manifest" href="./manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#172a27">
+<meta name="description" content="Realistic EXP - Level up your real life.">
+<link rel="manifest" href="./manifest.json">
+<title>Realistic EXP</title>
+
+<style>
+:root {
+  --bg: #f2f5f3;
+  --card: #ffffff;
+  --text: #172a27;
+  --muted: #718078;
+  --accent: #15966b;
+  --border: #e1e8e3;
+}
+[data-theme="dark"] {
+  --bg: #111916;
+  --card: #1c2823;
+  --text: #edf5ef;
+  --muted: #a0b0a6;
+  --accent: #65d6a5;
+  --border: #304039;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  transition: background .2s, color .2s;
+}
+.app {
+  max-width: 1050px;
+  margin: auto;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+h1 { margin: 0; font-size: 27px; }
+.tagline { color: var(--muted); font-size: 13px; margin-top: 5px; }
+button, select {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+button { cursor: pointer; }
+button.primary {
+  background: var(--accent);
+  color: #10251c;
+  border: none;
+  font-weight: bold;
+}
+button:active { transform: scale(.98); }
+.toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.hero {
+  background: linear-gradient(135deg, #172a27, #245b47);
+  color: white;
+  border: none;
+}
+.hero .muted { color: #c2d8cc; }
+.level {
+  font-size: 35px;
+  font-weight: bold;
+  margin: 8px 0;
+}
+.progress {
+  height: 11px;
+  background: rgba(255,255,255,.2);
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0 8px;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #65d6a5;
+  border-radius: 20px;
+  transition: width .3s;
+}
+.muted { color: var(--muted); }
+.systems {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.system h3 { margin: 0 0 8px; }
+.system .points {
+  font-size: 25px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+.system button { margin-top: 10px; }
+.section-title { margin: 25px 0 13px; }
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 18px;
+}
+@media (max-width: 520px) {
+  body { padding: 14px; }
+  .systems { grid-template-columns: 1fr; }
+  h1 { font-size: 23px; }
+}
+@media (orientation: landscape) and (min-width: 600px) {
+  body { padding: 14px 24px; }
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .hero { min-height: 220px; }
+  .systems { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1>REALISTIC EXP</h1>
+      <div class="tagline">Level up your real life.</div>
+    </div>
+    <div class="toolbar">
+      <button onclick="toggleTheme()">☀ / ☾</button>
+      <select id="profileSelect" onchange="switchProfile()"></select>
+    </div>
+  </header>
+
+  <div class="dashboard-grid">
+    <section class="card hero">
+      <div class="muted">YOUR CURRENT LEVEL</div>
+      <div class="level" id="level">LEVEL 1</div>
+      <div id="totalExp">0 EXP</div>
+      <div class="progress">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="muted" id="progressText">0 / 100 EXP to next level</div>
+    </section>
+
+    <section class="card">
+      <h3>Your Profile</h3>
+      <p class="muted" id="profileName">My Profile</p>
+      <div class="toolbar">
+        <button onclick="addProfile()">+ Add profile</button>
+        <button onclick="renameProfile()">Rename</button>
+        <button onclick="deleteProfile()">Delete</button>
+      </div>
+    </section>
+  </div>
+
+  <h2 class="section-title">Your Life Systems</h2>
+
+  <div class="systems">
+    <section class="card system">
+      <h3>💰 Financial EXP</h3>
+      <div class="points" id="financial">0 EXP</div>
+      <div class="muted">Build better money habits.</div>
+      <button class="primary" onclick="earn('financial')">+10 EXP</button>
+    </section>
+
+    <section class="card system">
+      <h3>❤️ Health EXP</h3>
+      <div class="points" id="health">0 EXP</div>
+      <div class="muted">Improve your health and fitness.</div>
+      <button class="primary" onclick="earn('health')">+10 EXP</button>
+    </section>
+
+    <section class="card system">
+      <h3>📚 Knowledge EXP</h3>
+      <div class="points" id="knowledge">0 EXP</div>
+      <div class="muted">Learn something new every day.</div>
+      <button class="primary" onclick="earn('knowledge')">+10 EXP</button>
+    </section>
+
+    <section class="card system">
+      <h3>🎯 Discipline EXP</h3>
+      <div class="points" id="discipline">0 EXP</div>
+      <div class="muted">Stay consistent with your goals.</div>
+      <button class="primary" onclick="earn('discipline')">+10 EXP</button>
+    </section>
+  </div>
+
+  <div class="footer">
+    REALISTIC EXP · Build yourself, one level at a time.
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "realistic_exp_v2";
+
+let data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+
+if (!data) {
+  data = {
+    theme: "dark",
+    active: "user1",
+    profiles: {
+      user1: {
+        name: "My Profile",
+        financial: 0,
+        health: 0,
+        knowledge: 0,
+        discipline: 0
+      }
+    }
+  };
+}
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function current() {
+  return data.profiles[data.active];
+}
+
+function render() {
+  document.documentElement.dataset.theme = data.theme;
+
+  const p = current();
+  if (!p) return;
+
+  const total = p.financial + p.health +
+                p.knowledge + p.discipline;
+
+  const level = Math.floor(total / 100) + 1;
+  const progress = total % 100;
+
+  document.getElementById("level").textContent =
+    "LEVEL " + level;
+
+  document.getElementById("totalExp").textContent =
+    total + " TOTAL EXP";
+
+  document.getElementById("progressFill").style.width =
+    progress + "%";
+
+  document.getElementById("progressText").textContent =
+    progress + " / 100 EXP to next level";
+
+  document.getElementById("profileName").textContent = p.name;
+
+  ["financial", "health", "knowledge", "discipline"].forEach(key => {
+    document.getElementById(key).textContent = p[key] + " EXP";
+  });
+
+  const select = document.getElementById("profileSelect");
+  select.innerHTML = "";
+
+  Object.keys(data.profiles).forEach(id => {
+    const option = document.createElement("option");
+    option.value = id;
+    option.textContent = data.profiles[id].name;
+    option.selected = id === data.active;
+    select.appendChild(option);
+  });
+
+  save();
+}
+
+function earn(system) {
+  current()[system] += 10;
+  save();
+  render();
+}
+
+function toggleTheme() {
+  data.theme = data.theme === "dark" ? "light" : "dark";
+  save();
+  render();
+}
+
+function switchProfile() {
+  data.active = document.getElementById("profileSelect").value;
+  render();
+}
+
+function addProfile() {
+  const name = prompt("Enter profile name:");
+  if (!name || !name.trim()) return;
+
+  const id = "user" + Date.now();
+
+  data.profiles[id] = {
+    name: name.trim(),
+    financial: 0,
+    health: 0,
+    knowledge: 0,
+    discipline: 0
+  };
+
+  data.active = id;
+  render();
+}
+
+function renameProfile() {
+  const name = prompt("Enter new profile name:", current().name);
+  if (!name || !name.trim()) return;
+
+  current().name = name.trim();
+  render();
+}
+
+function deleteProfile() {
+  const ids = Object.keys(data.profiles);
+
+  if (ids.length <= 1) {
+    alert("You must keep at least one profile.");
+    return;
+  }
+
+  if (!confirm("Delete this profile and its EXP data?")) return;
+
+  delete data.profiles[data.active];
+  data.active = Object.keys(data.profiles)[0];
+  render();
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Service worker error:", error));
+  });
+}
+
+render();
+</script>
+</body>
+</html>
