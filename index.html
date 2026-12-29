@@ -4,354 +4,948 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#172a27">
-<meta name="description" content="Realistic EXP - Level up your real life.">
-<link rel="manifest" href="./manifest.json">
-<title>Realistic EXP</title>
+<meta name="theme-color" content="#101a17">
+<title>LIFE EXP</title>
+<link rel="manifest" href="manifest.json">
 
 <style>
 :root {
-  --bg: #f2f5f3;
-  --card: #ffffff;
-  --text: #172a27;
-  --muted: #718078;
-  --accent: #15966b;
-  --border: #e1e8e3;
+  --bg:#101a17;--panel:#1a2924;--panel2:#22352e;
+  --text:#edf5f0;--muted:#9aafa4;--accent:#55c69a;
+  --border:#30483d;--danger:#e87979;
 }
-[data-theme="dark"] {
-  --bg: #111916;
-  --card: #1c2823;
-  --text: #edf5ef;
-  --muted: #a0b0a6;
-  --accent: #65d6a5;
-  --border: #304039;
+body.light {
+  --bg:#eef4f0;--panel:#fff;--panel2:#e3eee7;
+  --text:#17251e;--muted:#63776b;--accent:#16885c;
+  --border:#d1dfd6;--danger:#c33e3e;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  padding: 20px;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  transition: background .2s, color .2s;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;min-height:100vh
 }
-.app {
-  max-width: 1050px;
-  margin: auto;
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.screen{display:none;min-height:100vh}
+.screen.active{display:block}
+.container{
+  width:min(100% - 28px,760px);
+  margin:auto;padding:22px 0 40px
 }
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:18px;padding:18px;margin-bottom:15px
 }
-h1 { margin: 0; font-size: 27px; }
-.tagline { color: var(--muted); font-size: 13px; margin-top: 5px; }
-button, select {
-  border: 1px solid var(--border);
-  background: var(--card);
-  color: var(--text);
-  padding: 10px 13px;
-  border-radius: 10px;
-  font-size: 14px;
+h1,h2,h3,p{margin-top:0}
+h1{font-size:25px}
+h2{font-size:19px}
+p{color:var(--muted);line-height:1.5}
+.small{font-size:12px;color:var(--muted)}
+.field{margin-bottom:15px}
+.field label{
+  display:block;font-size:13px;color:var(--muted);
+  margin-bottom:7px
 }
-button { cursor: pointer; }
-button.primary {
-  background: var(--accent);
-  color: #10251c;
-  border: none;
-  font-weight: bold;
+input,textarea,select{
+  width:100%;padding:13px;border-radius:11px;
+  border:1px solid var(--border);
+  background:var(--bg);color:var(--text);outline:none
 }
-button:active { transform: scale(.98); }
-.toolbar {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+textarea{min-height:90px;resize:vertical}
+button.primary{
+  background:var(--accent);color:#092017;border:0;
+  border-radius:11px;padding:13px 17px;font-weight:bold
 }
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 20px;
-  margin-bottom: 16px;
+button.secondary{
+  background:var(--panel2);color:var(--text);
+  border:1px solid var(--border);
+  border-radius:11px;padding:10px 13px
 }
-.hero {
-  background: linear-gradient(135deg, #172a27, #245b47);
-  color: white;
-  border: none;
+button.danger{
+  background:transparent;border:1px solid var(--danger);
+  color:var(--danger);border-radius:11px;padding:10px 13px
 }
-.hero .muted { color: #c2d8cc; }
-.level {
-  font-size: 35px;
-  font-weight: bold;
-  margin: 8px 0;
+button.full{width:100%}
+.row{display:flex;align-items:center;gap:12px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;gap:10px
 }
-.progress {
-  height: 11px;
-  background: rgba(255,255,255,.2);
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 15px 0 8px;
+.avatar{
+  width:54px;height:54px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--panel2);border:1px solid var(--border);
+  border-radius:50%;font-size:29px;line-height:1
 }
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: #65d6a5;
-  border-radius: 20px;
-  transition: width .3s;
+.big-avatar{
+  width:82px;height:82px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;background:var(--panel2);
+  border:4px solid var(--panel);font-size:45px;
+  line-height:1;box-shadow:0 2px 8px #0004
 }
-.muted { color: var(--muted); }
-.systems {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+.avatar-choice{
+  flex:1;text-align:center;border:1px solid var(--border);
+  border-radius:13px;padding:14px;background:var(--panel);
+  color:var(--text)
 }
-.system h3 { margin: 0 0 8px; }
-.system .points {
-  font-size: 25px;
-  font-weight: bold;
-  margin: 10px 0;
+.avatar-choice.selected{border:2px solid var(--accent)}
+.avatar-choice span{
+  display:flex;align-items:center;justify-content:center;
+  font-size:35px;height:45px
 }
-.system button { margin-top: 10px; }
-.section-title { margin: 25px 0 13px; }
-.footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  padding: 18px;
+.profile-button{
+  display:flex;align-items:center;gap:10px;
+  background:transparent;border:0;color:var(--text);
+  padding:0;text-align:left
 }
-@media (max-width: 520px) {
-  body { padding: 14px; }
-  .systems { grid-template-columns: 1fr; }
-  h1 { font-size: 23px; }
+.profile-button strong{display:block;font-size:15px}
+.profile-button small{color:var(--muted)}
+.card-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px
 }
-@media (orientation: landscape) and (min-width: 600px) {
-  body { padding: 14px 24px; }
-  .dashboard-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    align-items: start;
-  }
-  .hero { min-height: 220px; }
-  .systems { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dashboard-card{
+  min-height:145px;background:var(--panel);
+  border:1px solid var(--border);border-radius:17px;
+  padding:17px;color:var(--text);text-align:left;
+  position:relative
 }
+.dashboard-card .card-icon{font-size:28px;margin-bottom:14px}
+.dashboard-card h3{margin-bottom:7px}
+.dashboard-card p{font-size:12px;margin:0}
+.delete-card{
+  position:absolute;top:9px;right:9px;border:0;
+  background:var(--panel2);color:var(--danger);
+  border-radius:7px;padding:5px 8px
+}
+.back-button{margin-bottom:17px}
+.hidden{display:none!important}
+
+/* PROFILE COVER AND OVERLAPPING AVATAR */
+.profile-cover{
+  height:165px;width:100%;position:relative;
+  background:linear-gradient(120deg,#123c30,#276d50,#162a24);
+  border-radius:17px 17px 0 0
+}
+.profile-cover-edit{
+  position:absolute;right:12px;top:12px;
+  background:#10251dcc;color:white;
+  border:1px solid #ffffff44;
+  padding:8px 10px;border-radius:9px;font-size:12px
+}
+.profile-identity{padding:0 18px 18px}
+.profile-avatar-wrap{
+  margin-top:-42px;position:relative;
+  margin-bottom:12px;width:max-content
+}
+.profile-identity-row{
+  display:flex;align-items:center;gap:15px
+}
+.profile-identity-info{min-width:0;flex:1}
+.profile-name{font-size:24px;margin:0 0 5px;overflow-wrap:anywhere}
+.profile-headline{margin:0 0 6px;color:var(--muted)}
+.profile-location{font-size:12px;color:var(--muted);margin:0}
+
+/* PROFILE GRID */
+.profile-layout-tools{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;margin-bottom:15px
+}
+.profile-layout-tools select{
+  width:auto;min-width:110px;padding:8px 10px
+}
+.profile-grid{
+  display:grid;
+  grid-template-columns:repeat(var(--profile-columns,2),minmax(0,1fr));
+  gap:10px;
+  align-items:stretch
+}
+.profile-card{
+  min-width:0;background:var(--panel);
+  border:1px solid var(--border);border-radius:15px;
+  padding:14px;overflow:hidden
+}
+.profile-card h3{
+  font-size:15px;margin:0 0 10px
+}
+.profile-card p{
+  font-size:13px;margin:0;overflow-wrap:anywhere;
+  white-space:pre-wrap
+}
+.profile-card .stat-value{
+  font-size:22px;font-weight:bold;margin-bottom:4px
+}
+.profile-card .stat-label{
+  font-size:11px;color:var(--muted)
+}
+.profile-card .pill{
+  display:inline-block;background:var(--panel2);
+  padding:6px 9px;border-radius:20px;
+  font-size:11px;margin:3px 3px 3px 0
+}
+.profile-card-tools{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:5px;margin-bottom:10px;
+  padding-bottom:8px;border-bottom:1px solid var(--border)
+}
+.profile-card-tools span{
+  font-size:10px;color:var(--muted)
+}
+.profile-card-tools button{
+  background:var(--panel2);border:1px solid var(--border);
+  color:var(--text);border-radius:6px;
+  padding:5px 7px;font-size:11px
+}
+.profile-card-tools select{
+  width:auto;padding:5px 6px;font-size:10px;
+  border-radius:7px
+}
+.profile-grid:not(.editing) .profile-card-tools{display:none}
+.profile-grid.editing .profile-card{border-style:dashed}
+.profile-grid.editing .profile-card-tools{display:flex}
+.profile-edit-note{
+  background:var(--panel2);border-radius:10px;
+  padding:11px;font-size:12px;color:var(--muted);
+  margin-bottom:12px;line-height:1.5
+}
+.privacy-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:10px 0;border-bottom:1px solid var(--border)
+}
+.privacy-row:last-child{border:0}
+.privacy-row select{width:120px;padding:8px}
+.empty{color:var(--muted);font-size:13px}
 </style>
 </head>
 
 <body>
-<div class="app">
-  <header>
-    <div>
-      <h1>REALISTIC EXP</h1>
-      <div class="tagline">Level up your real life.</div>
-    </div>
-    <div class="toolbar">
-      <button onclick="toggleTheme()">☀ / ☾</button>
-      <select id="profileSelect" onchange="switchProfile()"></select>
-    </div>
-  </header>
 
-  <div class="dashboard-grid">
-    <section class="card hero">
-      <div class="muted">YOUR CURRENT LEVEL</div>
-      <div class="level" id="level">LEVEL 1</div>
-      <div id="totalExp">0 EXP</div>
-      <div class="progress">
-        <div class="progress-fill" id="progressFill"></div>
+<!-- LOGIN -->
+<section id="loginScreen" class="screen">
+<div class="container" style="max-width:420px;padding-top:12vh">
+  <div class="panel">
+    <h1 style="text-align:center">LIFE EXP</h1>
+    <p style="text-align:center">Your journey. Your progress.</p>
+
+    <div id="loginForm">
+      <h2>Welcome back</h2>
+      <div class="field">
+        <label>Username</label>
+        <input id="loginUsername" autocomplete="username" placeholder="Your username">
       </div>
-      <div class="muted" id="progressText">0 / 100 EXP to next level</div>
-    </section>
-
-    <section class="card">
-      <h3>Your Profile</h3>
-      <p class="muted" id="profileName">My Profile</p>
-      <div class="toolbar">
-        <button onclick="addProfile()">+ Add profile</button>
-        <button onclick="renameProfile()">Rename</button>
-        <button onclick="deleteProfile()">Delete</button>
+      <div class="field">
+        <label>PIN</label>
+        <input id="loginPin" type="password" inputmode="numeric" maxlength="6" placeholder="Enter your PIN">
       </div>
-    </section>
-  </div>
+      <button class="primary full" onclick="login()">Login</button>
+      <p class="small" style="text-align:center;margin-top:18px">
+        New here? <a href="#" onclick="showRegister();return false" style="color:var(--accent)">Create account</a>
+      </p>
+    </div>
 
-  <h2 class="section-title">Your Life Systems</h2>
-
-  <div class="systems">
-    <section class="card system">
-      <h3>💰 Financial EXP</h3>
-      <div class="points" id="financial">0 EXP</div>
-      <div class="muted">Build better money habits.</div>
-      <button class="primary" onclick="earn('financial')">+10 EXP</button>
-    </section>
-
-    <section class="card system">
-      <h3>❤️ Health EXP</h3>
-      <div class="points" id="health">0 EXP</div>
-      <div class="muted">Improve your health and fitness.</div>
-      <button class="primary" onclick="earn('health')">+10 EXP</button>
-    </section>
-
-    <section class="card system">
-      <h3>📚 Knowledge EXP</h3>
-      <div class="points" id="knowledge">0 EXP</div>
-      <div class="muted">Learn something new every day.</div>
-      <button class="primary" onclick="earn('knowledge')">+10 EXP</button>
-    </section>
-
-    <section class="card system">
-      <h3>🎯 Discipline EXP</h3>
-      <div class="points" id="discipline">0 EXP</div>
-      <div class="muted">Stay consistent with your goals.</div>
-      <button class="primary" onclick="earn('discipline')">+10 EXP</button>
-    </section>
-  </div>
-
-  <div class="footer">
-    REALISTIC EXP · Build yourself, one level at a time.
+    <div id="registerForm" class="hidden">
+      <h2>Create account</h2>
+      <div class="field">
+        <label>Username</label>
+        <input id="newUsername" autocomplete="username" placeholder="Create username">
+      </div>
+      <div class="field">
+        <label>PIN (4–6 digits)</label>
+        <input id="newPin" type="password" inputmode="numeric" maxlength="6" placeholder="Create PIN">
+      </div>
+      <div class="field">
+        <label>Confirm PIN</label>
+        <input id="confirmPin" type="password" inputmode="numeric" maxlength="6" placeholder="Confirm PIN">
+      </div>
+      <button class="primary full" onclick="register()">Create account</button>
+      <p class="small" style="text-align:center;margin-top:18px">
+        Already registered? <a href="#" onclick="showLogin();return false" style="color:var(--accent)">Login</a>
+      </p>
+    </div>
+    <p id="authMessage" class="small"></p>
   </div>
 </div>
+</section>
+
+<!-- PROFILE EDITOR -->
+<section id="profileScreen" class="screen">
+<div class="container" style="max-width:600px">
+  <button class="secondary back-button" onclick="backFromEditor()">← Back</button>
+  <div class="panel">
+    <h1 id="editorTitle">Create Your Profile</h1>
+    <p>Tell us a little about yourself.</p>
+
+    <div class="field">
+      <label>Choose your avatar</label>
+      <div class="row">
+        <button type="button" id="maleChoice" class="avatar-choice selected" onclick="chooseAvatar('male')">
+          <span>👨🏻</span>Male
+        </button>
+        <button type="button" id="femaleChoice" class="avatar-choice" onclick="chooseAvatar('female')">
+          <span>👩🏻</span>Female
+        </button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Display name</label>
+      <input id="profileName" placeholder="Your name">
+    </div>
+    <div class="field">
+      <label>Headline</label>
+      <input id="profileHeadline" placeholder="Your personal headline">
+    </div>
+    <div class="field">
+      <label>About Me</label>
+      <textarea id="profileBio" placeholder="Tell us about yourself..."></textarea>
+    </div>
+    <div class="field">
+      <label>Location</label>
+      <input id="profileLocation" placeholder="Example: Malaysia">
+    </div>
+    <div class="row">
+      <div class="field" style="flex:1">
+        <label>Height (cm)</label>
+        <input id="profileHeight" type="number" min="1" max="300" placeholder="175">
+      </div>
+      <div class="field" style="flex:1">
+        <label>Weight (kg)</label>
+        <input id="profileWeight" type="number" min="1" max="500" step="0.1" placeholder="75">
+      </div>
+    </div>
+    <div class="field">
+      <label>Interests (separate with commas)</label>
+      <input id="profileInterests" placeholder="Fitness, Finance, Travel">
+    </div>
+    <div class="field">
+      <label>My Goals</label>
+      <textarea id="profileGoals" placeholder="What do you want to achieve?"></textarea>
+    </div>
+    <div class="field">
+      <label>My Achievements</label>
+      <textarea id="profileAchievements" placeholder="Your milestones and achievements..."></textarea>
+    </div>
+    <button class="primary full" onclick="saveProfile()">Save Profile</button>
+  </div>
+</div>
+</section>
+
+<!-- MY PROFILE -->
+<section id="publicProfileScreen" class="screen">
+<div class="container">
+
+  <div class="topbar">
+    <button class="secondary" onclick="showDashboard()">← Dashboard</button>
+    <button class="secondary" onclick="editProfile()">Edit Profile</button>
+  </div>
+
+  <!-- PROFILE HEADER -->
+  <div class="panel" style="padding:0;overflow:hidden">
+    <div class="profile-cover" id="profileCover">
+      <button class="profile-cover-edit" onclick="changeCover()">Change cover</button>
+    </div>
+
+    <div class="profile-identity">
+      <div class="profile-avatar-wrap">
+        <div class="big-avatar" id="viewAvatar">👨🏻</div>
+      </div>
+      <div class="profile-identity-row">
+        <div class="profile-identity-info">
+          <h1 class="profile-name" id="viewName">Your Name</h1>
+          <p class="profile-headline" id="viewHeadline">Your headline</p>
+          <p class="profile-location" id="viewLocation"></p>
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <button class="secondary" onclick="editProfile()">Edit Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE LAYOUT CONTROLS -->
+  <div class="panel">
+    <div class="section-heading" style="display:flex;justify-content:space-between;align-items:center">
+      <h2>My Profile Sections</h2>
+      <button class="secondary" id="layoutButton" onclick="toggleLayoutEditor()">Customize</button>
+    </div>
+
+    <div id="layoutTools" class="hidden">
+      <div class="profile-edit-note">
+        Resize each card using its column selector. Use the arrows to move cards left or right. A row can hold up to four columns.
+      </div>
+      <div class="profile-layout-tools">
+        <label class="small">Grid columns per row</label>
+        <select id="columnSetting" onchange="changeColumns(this.value)">
+          <option value="1">1 column</option>
+          <option value="2">2 columns</option>
+          <option value="3">3 columns</option>
+          <option value="4">4 columns</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="profileGrid" class="profile-grid"></div>
+  </div>
+
+  <!-- PRIVACY -->
+  <div class="panel">
+    <div class="section-heading"><h2>Privacy Settings</h2></div>
+    <p class="small">Choose which sections are visible in your profile experience.</p>
+    <div id="privacyControls"></div>
+    <p class="small" style="margin-top:12px">
+      Your profile is stored on this device. Public visibility does not publish it online.
+    </p>
+  </div>
+
+</div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboardScreen" class="screen">
+<div class="container">
+  <div class="topbar">
+    <button class="profile-button" onclick="openProfile()">
+      <div class="avatar" id="dashAvatar">👨🏻</div>
+      <span>
+        <strong id="dashName">My Profile</strong>
+        <small>View profile</small>
+      </span>
+    </button>
+    <div class="row">
+      <button class="secondary" onclick="toggleTheme()">◐</button>
+      <button class="danger" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <p class="small">YOUR JOURNEY</p>
+    <h1>Build a better you.</h1>
+    <p>Manage your money, improve your health and make progress every day.</p>
+  </div>
+
+  <div class="section-heading"><h2>Your Life</h2></div>
+  <div class="card-grid">
+    <button class="dashboard-card" onclick="openSection('Finance')">
+      <div class="card-icon">💰</div>
+      <h3>Finance</h3>
+      <p>Manage your money, expenses and financial goals.</p>
+    </button>
+    <button class="dashboard-card" onclick="openSection('Health')">
+      <div class="card-icon">❤️</div>
+      <h3>Health</h3>
+      <p>Track your calories, weight and physical progress.</p>
+    </button>
+  </div>
+
+  <div class="section-heading" style="margin-top:25px">
+    <h2>My Cards</h2>
+    <button class="secondary" onclick="openAddCard()">+ Add Card</button>
+  </div>
+  <div class="card-grid" id="customCards"></div>
+
+  <p class="small" style="text-align:center;margin-top:35px">
+    LIFE EXP · LEVEL UP YOUR REAL LIFE
+  </p>
+</div>
+</section>
+
+<!-- ADD CARD -->
+<section id="addCardScreen" class="screen">
+<div class="container" style="max-width:500px">
+  <button class="secondary back-button" onclick="showDashboard()">← Back</button>
+  <div class="panel">
+    <h1>Add Dashboard Card</h1>
+    <div class="field">
+      <label>Card icon (emoji)</label>
+      <input id="cardIcon" placeholder="📚">
+    </div>
+    <div class="field">
+      <label>Card title</label>
+      <input id="cardTitle" placeholder="Example: Learning">
+    </div>
+    <div class="field">
+      <label>Description</label>
+      <textarea id="cardDescription" placeholder="What will you track?"></textarea>
+    </div>
+    <button class="primary full" onclick="addCustomCard()">Add Card</button>
+  </div>
+</div>
+</section>
 
 <script>
-const STORAGE_KEY = "realistic_exp_v2";
+const KEY_ACCOUNT="life_exp_account";
+const KEY_PROFILE="life_exp_profile_data";
+const KEY_CARDS="life_exp_custom_cards";
+const KEY_LOGIN="life_exp_logged_in";
+const KEY_THEME="life_exp_theme";
 
-let data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+let selectedAvatar="male";
+let editorReturn="dashboard";
+let coverColour=0;
+let layoutEditing=false;
 
-if (!data) {
-  data = {
-    theme: "dark",
-    active: "user1",
-    profiles: {
-      user1: {
-        name: "My Profile",
-        financial: 0,
-        health: 0,
-        knowledge: 0,
-        discipline: 0
-      }
-    }
-  };
-}
+const defaultPrivacy={
+  name:"Private",headline:"Private",bio:"Private",
+  location:"Private",height:"Private",weight:"Private",
+  interests:"Private",goals:"Private",achievements:"Private"
+};
 
-function save() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-}
-
-function current() {
-  return data.profiles[data.active];
-}
-
-function render() {
-  document.documentElement.dataset.theme = data.theme;
-
-  const p = current();
-  if (!p) return;
-
-  const total = p.financial + p.health +
-                p.knowledge + p.discipline;
-
-  const level = Math.floor(total / 100) + 1;
-  const progress = total % 100;
-
-  document.getElementById("level").textContent =
-    "LEVEL " + level;
-
-  document.getElementById("totalExp").textContent =
-    total + " TOTAL EXP";
-
-  document.getElementById("progressFill").style.width =
-    progress + "%";
-
-  document.getElementById("progressText").textContent =
-    progress + " / 100 EXP to next level";
-
-  document.getElementById("profileName").textContent = p.name;
-
-  ["financial", "health", "knowledge", "discipline"].forEach(key => {
-    document.getElementById(key).textContent = p[key] + " EXP";
-  });
-
-  const select = document.getElementById("profileSelect");
-  select.innerHTML = "";
-
-  Object.keys(data.profiles).forEach(id => {
-    const option = document.createElement("option");
-    option.value = id;
-    option.textContent = data.profiles[id].name;
-    option.selected = id === data.active;
-    select.appendChild(option);
-  });
-
-  save();
-}
-
-function earn(system) {
-  current()[system] += 10;
-  save();
-  render();
-}
-
-function toggleTheme() {
-  data.theme = data.theme === "dark" ? "light" : "dark";
-  save();
-  render();
-}
-
-function switchProfile() {
-  data.active = document.getElementById("profileSelect").value;
-  render();
-}
-
-function addProfile() {
-  const name = prompt("Enter profile name:");
-  if (!name || !name.trim()) return;
-
-  const id = "user" + Date.now();
-
-  data.profiles[id] = {
-    name: name.trim(),
-    financial: 0,
-    health: 0,
-    knowledge: 0,
-    discipline: 0
-  };
-
-  data.active = id;
-  render();
-}
-
-function renameProfile() {
-  const name = prompt("Enter new profile name:", current().name);
-  if (!name || !name.trim()) return;
-
-  current().name = name.trim();
-  render();
-}
-
-function deleteProfile() {
-  const ids = Object.keys(data.profiles);
-
-  if (ids.length <= 1) {
-    alert("You must keep at least one profile.");
-    return;
+const defaultProfile={
+  name:"My Profile",headline:"",bio:"",location:"Malaysia",
+  height:"",weight:"",interests:"",goals:"",achievements:"",
+  avatar:"male",columns:2,privacy:{...defaultPrivacy},
+  cardOrder:["bio","interests","height","weight","goals","achievements"],
+  cardSizes:{
+    bio:2,interests:2,height:1,weight:1,goals:2,achievements:2
   }
+};
 
-  if (!confirm("Delete this profile and its EXP data?")) return;
+const profileSections={
+  bio:{title:"About Me",size:2},
+  interests:{title:"Interests",size:2},
+  height:{title:"Height",size:1},
+  weight:{title:"Weight",size:1},
+  goals:{title:"My Goals",size:2},
+  achievements:{title:"Achievements",size:2}
+};
 
-  delete data.profiles[data.active];
-  data.active = Object.keys(data.profiles)[0];
-  render();
+function getProfile(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(KEY_PROFILE)||"{}");
+    return {
+      ...defaultProfile,
+      ...saved,
+      privacy:{...defaultPrivacy,...(saved.privacy||{})},
+      cardOrder:saved.cardOrder||defaultProfile.cardOrder,
+      cardSizes:{...defaultProfile.cardSizes,...(saved.cardSizes||{})}
+    };
+  }catch(e){return {...defaultProfile}}
+}
+function saveProfileData(p){
+  localStorage.setItem(KEY_PROFILE,JSON.stringify(p));
+}
+function getCards(){
+  try{return JSON.parse(localStorage.getItem(KEY_CARDS)||"[]")}
+  catch(e){return []}
+}
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+function showRegister(){
+  document.getElementById("loginForm").classList.add("hidden");
+  document.getElementById("registerForm").classList.remove("hidden");
+  message("");
+}
+function showLogin(){
+  document.getElementById("registerForm").classList.add("hidden");
+  document.getElementById("loginForm").classList.remove("hidden");
+  message("");
+}
+function message(text){
+  document.getElementById("authMessage").textContent=text;
+}
+async function hashPin(pin){
+  if(window.crypto&&crypto.subtle){
+    const data=new TextEncoder().encode(pin);
+    const hash=await crypto.subtle.digest("SHA-256",data);
+    return Array.from(new Uint8Array(hash))
+      .map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  return "plain:"+pin;
+}
+async function register(){
+  const username=document.getElementById("newUsername").value.trim();
+  const pin=document.getElementById("newPin").value;
+  const confirm=document.getElementById("confirmPin").value;
+
+  if(!username||!/^\d{4,6}$/.test(pin))
+    return message("Enter a username and a 4–6 digit PIN.");
+  if(pin!==confirm)return message("PIN confirmation does not match.");
+  if(localStorage.getItem(KEY_ACCOUNT))
+    return message("An account already exists on this device.");
+
+  const pinHash=await hashPin(pin);
+  localStorage.setItem(KEY_ACCOUNT,JSON.stringify({username,pinHash}));
+  localStorage.setItem(KEY_LOGIN,"true");
+  showProfileSetup();
+}
+async function login(){
+  const account=JSON.parse(localStorage.getItem(KEY_ACCOUNT)||"null");
+  if(!account)return message("No account found. Please create an account.");
+
+  const username=document.getElementById("loginUsername").value.trim();
+  const pin=document.getElementById("loginPin").value;
+  const pinHash=await hashPin(pin);
+
+  if(username!==account.username||pinHash!==account.pinHash)
+    return message("Incorrect username or PIN.");
+
+  localStorage.setItem(KEY_LOGIN,"true");
+  if(!localStorage.getItem(KEY_PROFILE))showProfileSetup();
+  else showDashboard();
+}
+function logout(){
+  localStorage.removeItem(KEY_LOGIN);
+  document.getElementById("loginUsername").value="";
+  document.getElementById("loginPin").value="";
+  showLogin();
+  showScreen("loginScreen");
+}
+function showProfileSetup(){
+  editorReturn="setup";
+  document.getElementById("editorTitle").textContent="Create Your Profile";
+  loadEditor();
+  showScreen("profileScreen");
+}
+function editProfile(){
+  editorReturn="profile";
+  document.getElementById("editorTitle").textContent="Edit Your Profile";
+  loadEditor();
+  showScreen("profileScreen");
+}
+function loadEditor(){
+  const p=getProfile();
+  selectedAvatar=p.avatar||"male";
+
+  document.getElementById("profileName").value=p.name==="My Profile"?"":p.name;
+  document.getElementById("profileHeadline").value=p.headline||"";
+  document.getElementById("profileBio").value=p.bio||"";
+  document.getElementById("profileLocation").value=p.location||"";
+  document.getElementById("profileHeight").value=p.height||"";
+  document.getElementById("profileWeight").value=p.weight||"";
+  document.getElementById("profileInterests").value=p.interests||"";
+  document.getElementById("profileGoals").value=p.goals||"";
+  document.getElementById("profileAchievements").value=p.achievements||"";
+  updateAvatarChoices();
+}
+function chooseAvatar(value){
+  selectedAvatar=value;
+  updateAvatarChoices();
+}
+function updateAvatarChoices(){
+  document.getElementById("maleChoice").classList.toggle("selected",selectedAvatar==="male");
+  document.getElementById("femaleChoice").classList.toggle("selected",selectedAvatar==="female");
+}
+function saveProfile(){
+  const old=getProfile();
+  const p={
+    ...old,
+    name:document.getElementById("profileName").value.trim()||"My Profile",
+    headline:document.getElementById("profileHeadline").value.trim(),
+    bio:document.getElementById("profileBio").value.trim(),
+    location:document.getElementById("profileLocation").value.trim(),
+    height:document.getElementById("profileHeight").value,
+    weight:document.getElementById("profileWeight").value,
+    interests:document.getElementById("profileInterests").value.trim(),
+    goals:document.getElementById("profileGoals").value.trim(),
+    achievements:document.getElementById("profileAchievements").value.trim(),
+    avatar:selectedAvatar
+  };
+  saveProfileData(p);
+  if(editorReturn==="setup")showDashboard();
+  else openProfile();
+}
+function backFromEditor(){
+  if(editorReturn==="setup")logout();
+  else openProfile();
+}
+function avatarEmoji(value){
+  return value==="female"?"👩🏻":"👨🏻";
+}
+function openProfile(){
+  layoutEditing=false;
+  renderProfile();
+  showScreen("publicProfileScreen");
 }
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.error("Service worker error:", error));
+/* PROFILE GRID */
+function toggleLayoutEditor(){
+  layoutEditing=!layoutEditing;
+  document.getElementById("layoutTools").classList.toggle("hidden",!layoutEditing);
+  document.getElementById("layoutButton").textContent=
+    layoutEditing?"Done":"Customize";
+  renderProfileGrid();
+}
+function changeColumns(value){
+  const p=getProfile();
+  p.columns=Math.max(1,Math.min(4,Number(value)||2));
+  saveProfileData(p);
+  renderProfileGrid();
+}
+function moveProfileCard(key,direction){
+  const p=getProfile();
+  const order=[...p.cardOrder];
+  const index=order.indexOf(key);
+  const target=index+direction;
+
+  if(target<0||target>=order.length)return;
+
+  [order[index],order[target]]=[order[target],order[index]];
+  p.cardOrder=order;
+  saveProfileData(p);
+  renderProfileGrid();
+}
+function changeCardSize(key,value){
+  const p=getProfile();
+  p.cardSizes[key]=Math.max(1,Math.min(4,Number(value)||1));
+  saveProfileData(p);
+  renderProfileGrid();
+}
+function makeCardTools(key,p){
+  const tools=document.createElement("div");
+  tools.className="profile-card-tools";
+
+  const label=document.createElement("span");
+  label.textContent="Card layout";
+  tools.appendChild(label);
+
+  const left=document.createElement("button");
+  left.textContent="←";
+  left.title="Move left";
+  left.onclick=()=>moveProfileCard(key,-1);
+
+  const right=document.createElement("button");
+  right.textContent="→";
+  right.title="Move right";
+  right.onclick=()=>moveProfileCard(key,1);
+
+  const size=document.createElement("select");
+  size.title="Card width";
+  for(let i=1;i<=4;i++){
+    const option=document.createElement("option");
+    option.value=i;
+    option.textContent=i+" col";
+    size.appendChild(option);
+  }
+  size.value=p.cardSizes[key]||profileSections[key].size;
+  size.onchange=()=>changeCardSize(key,size.value);
+
+  tools.append(left,right,size);
+  return tools;
+}
+function renderProfileGrid(){
+  const p=getProfile();
+  const grid=document.getElementById("profileGrid");
+  const columns=Math.max(1,Math.min(4,Number(p.columns)||2));
+
+  grid.style.setProperty("--profile-columns",columns);
+  grid.classList.toggle("editing",layoutEditing);
+
+  document.getElementById("columnSetting").value=columns;
+  grid.innerHTML="";
+
+  const order=p.cardOrder||defaultProfile.cardOrder;
+
+  order.forEach(key=>{
+    const section=profileSections[key];
+    if(!section)return;
+
+    const privacy=p.privacy[key]||"Private";
+    const size=Math.min(columns,Math.max(1,Number(p.cardSizes[key])||section.size));
+
+    const card=document.createElement("div");
+    card.className="profile-card";
+    card.style.gridColumn="span "+size;
+
+    if(layoutEditing)card.appendChild(makeCardTools(key,p));
+
+    const heading=document.createElement("h3");
+    heading.textContent=section.title;
+    card.appendChild(heading);
+
+    let content;
+
+    if(privacy!=="Public"){
+      content=document.createElement("p");
+      content.className="empty";
+      content.textContent="This section is private.";
+    }else if(key==="height"||key==="weight"){
+      content=document.createElement("div");
+      const value=document.createElement("div");
+      value.className="stat-value";
+      const unit=key==="height"?" cm":" kg";
+      const number=p[key];
+      value.textContent=number?number+unit:"—";
+      const label=document.createElement("div");
+      label.className="stat-label";
+      label.textContent=key==="height"?"Your height":"Your weight";
+      content.append(value,label);
+    }else if(key==="interests"){
+      content=document.createElement("div");
+      if(p.interests){
+        p.interests.split(",").map(x=>x.trim()).filter(Boolean).forEach(item=>{
+          const pill=document.createElement("span");
+          pill.className="pill";
+          pill.textContent=item;
+          content.appendChild(pill);
+        });
+      }else{
+        content.textContent="No interests added yet.";
+        content.className="empty";
+      }
+    }else{
+      content=document.createElement("p");
+      const value=key==="bio"?p.bio:
+                  key==="goals"?p.goals:p.achievements;
+      content.textContent=value||"Nothing added yet.";
+    }
+
+    card.appendChild(content);
+    grid.appendChild(card);
   });
 }
 
-render();
+function renderProfile(){
+  const p=getProfile();
+  const privacy={...defaultPrivacy,...(p.privacy||{})};
+
+  document.getElementById("viewAvatar").textContent=avatarEmoji(p.avatar);
+  document.getElementById("viewName").textContent=
+    privacy.name==="Public"?p.name:"Private Profile";
+  document.getElementById("viewHeadline").textContent=
+    privacy.headline==="Public"?(p.headline||""):"";
+  document.getElementById("viewLocation").textContent=
+    privacy.location==="Public"?(p.location||""):"";
+
+  renderProfileGrid();
+  renderPrivacyControls(privacy);
+}
+function renderPrivacyControls(privacy){
+  const labels={
+    name:"Name",headline:"Headline",location:"Location",
+    bio:"About Me",height:"Height",weight:"Weight",
+    interests:"Interests",goals:"Goals",achievements:"Achievements"
+  };
+
+  const host=document.getElementById("privacyControls");
+  host.innerHTML="";
+
+  Object.keys(labels).forEach(key=>{
+    const row=document.createElement("div");
+    row.className="privacy-row";
+
+    const label=document.createElement("strong");
+    label.textContent=labels[key];
+
+    const select=document.createElement("select");
+    ["Private","Public"].forEach(option=>{
+      const opt=document.createElement("option");
+      opt.value=option;
+      opt.textContent=option;
+      select.appendChild(opt);
+    });
+
+    select.value=privacy[key]||"Private";
+    select.addEventListener("change",()=>{
+      const p=getProfile();
+      p.privacy={...defaultPrivacy,...(p.privacy||{}),[key]:select.value};
+      saveProfileData(p);
+      renderProfile();
+    });
+
+    row.append(label,select);
+    host.appendChild(row);
+  });
+}
+function changeCover(){
+  const colours=[
+    "linear-gradient(120deg,#123c30,#276d50,#162a24)",
+    "linear-gradient(120deg,#172d46,#315d80,#1c2b3b)",
+    "linear-gradient(120deg,#49304b,#79516d,#2c2639)",
+    "linear-gradient(120deg,#594126,#967343,#29251d)"
+  ];
+  coverColour=(coverColour+1)%colours.length;
+  document.getElementById("profileCover").style.background=colours[coverColour];
+}
+
+/* DASHBOARD */
+function showDashboard(){
+  const p=getProfile();
+  document.getElementById("dashName").textContent=p.name||"My Profile";
+  document.getElementById("dashAvatar").textContent=avatarEmoji(p.avatar);
+  renderCustomCards();
+  showScreen("dashboardScreen");
+}
+function toggleTheme(){
+  const light=document.body.classList.toggle("light");
+  localStorage.setItem(KEY_THEME,light?"light":"dark");
+}
+function loadTheme(){
+  document.body.classList.toggle("light",localStorage.getItem(KEY_THEME)==="light");
+}
+function openSection(name){
+  alert(name+" section is ready for development. We can build its features next!");
+}
+function openAddCard(){
+  document.getElementById("cardIcon").value="";
+  document.getElementById("cardTitle").value="";
+  document.getElementById("cardDescription").value="";
+  showScreen("addCardScreen");
+}
+function addCustomCard(){
+  const icon=document.getElementById("cardIcon").value.trim()||"⭐";
+  const title=document.getElementById("cardTitle").value.trim();
+  const description=document.getElementById("cardDescription").value.trim();
+
+  if(!title)return alert("Please enter a card title.");
+
+  const cards=getCards();
+  cards.push({id:Date.now(),icon,title,description});
+  localStorage.setItem(KEY_CARDS,JSON.stringify(cards));
+  showDashboard();
+}
+function deleteCustomCard(id){
+  if(!confirm("Delete this card?"))return;
+  const cards=getCards().filter(card=>card.id!==id);
+  localStorage.setItem(KEY_CARDS,JSON.stringify(cards));
+  renderCustomCards();
+}
+function renderCustomCards(){
+  const host=document.getElementById("customCards");
+  host.innerHTML="";
+
+  getCards().forEach(card=>{
+    const wrapper=document.createElement("div");
+    wrapper.className="dashboard-card";
+
+    const icon=document.createElement("div");
+    icon.className="card-icon";
+    icon.textContent=card.icon;
+
+    const title=document.createElement("h3");
+    title.textContent=card.title;
+
+    const description=document.createElement("p");
+    description.textContent=card.description||"Your personal tracker.";
+
+    const remove=document.createElement("button");
+    remove.className="delete-card";
+    remove.textContent="Delete";
+    remove.addEventListener("click",()=>deleteCustomCard(card.id));
+
+    wrapper.append(icon,title,description,remove);
+    wrapper.addEventListener("click",e=>{
+      if(e.target!==remove)openSection(card.title);
+    });
+    host.appendChild(wrapper);
+  });
+}
+function startApp(){
+  loadTheme();
+  const loggedIn=localStorage.getItem(KEY_LOGIN)==="true";
+
+  if(loggedIn){
+    if(localStorage.getItem(KEY_PROFILE))showDashboard();
+    else showProfileSetup();
+  }else{
+    showLogin();
+    showScreen("loginScreen");
+  }
+}
+startApp();
 </script>
 </body>
 </html>
