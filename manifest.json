@@ -1,0 +1,20 @@
+
+{
+  "name": "Realistic EXP",
+  "short_name": "Realistic EXP",
+  "description": "Level up your real life.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111916",
+  "theme_color": "#172a27",
+  "icons": [
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
