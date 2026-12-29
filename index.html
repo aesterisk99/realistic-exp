@@ -9,6 +9,14 @@
 <link rel="manifest" href="manifest.json">
 
 <style>
+/* =====================================================
+   SECTION 1: APP THEME
+   Purpose: Controls the app's colours.
+
+   SAFE TO EDIT:
+   Change colour values to customise the appearance.
+   CAUTION: Keep the variable names unchanged.
+===================================================== */
 :root {
   --bg:#101a17;--panel:#1a2924;--panel2:#22352e;
   --text:#edf5f0;--muted:#9aafa4;--accent:#55c69a;
@@ -19,6 +27,14 @@ body.light {
   --text:#17251e;--muted:#63776b;--accent:#16885c;
   --border:#d1dfd6;--danger:#c33e3e;
 }
+
+/* =====================================================
+   SECTION 2: GENERAL APP LAYOUT
+   Purpose: Basic layout, buttons, panels and fields.
+
+   SAFE TO EDIT:
+   Spacing, border radius and font sizes.
+===================================================== */
 *{box-sizing:border-box}
 body{
   margin:0;background:var(--bg);color:var(--text);
@@ -71,6 +87,18 @@ button.full{width:100%}
   display:flex;align-items:center;justify-content:space-between;
   margin-bottom:20px;gap:10px
 }
+.section-heading{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-bottom:14px
+}
+.section-heading h2{margin:0}
+.hidden{display:none!important}
+.back-button{margin-bottom:17px}
+
+/* =====================================================
+   SECTION 3: AVATARS AND PROFILE IDENTITY
+   Purpose: Controls profile pictures and identity.
+===================================================== */
 .avatar{
   width:54px;height:54px;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;
@@ -101,6 +129,11 @@ button.full{width:100%}
 }
 .profile-button strong{display:block;font-size:15px}
 .profile-button small{color:var(--muted)}
+
+/* =====================================================
+   SECTION 4: DASHBOARD CARDS
+   Purpose: Finance, Health and custom dashboard cards.
+===================================================== */
 .card-grid{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:12px
@@ -119,10 +152,11 @@ button.full{width:100%}
   background:var(--panel2);color:var(--danger);
   border-radius:7px;padding:5px 8px
 }
-.back-button{margin-bottom:17px}
-.hidden{display:none!important}
 
-/* PROFILE COVER */
+/* =====================================================
+   SECTION 5: PROFILE COVER AND PROFILE HEADER
+   Purpose: Controls the profile cover and avatar layout.
+===================================================== */
 .profile-cover{
   height:165px;width:100%;position:relative;
   background:linear-gradient(120deg,#123c30,#276d50,#162a24);
@@ -147,7 +181,10 @@ button.full{width:100%}
 .profile-headline{margin:0 0 6px;color:var(--muted)}
 .profile-location{font-size:12px;color:var(--muted);margin:0}
 
-/* PROFILE SETTINGS */
+/* =====================================================
+   SECTION 6: PROFILE SETTINGS AND PRIVACY
+   Purpose: Edit profile and control privacy settings.
+===================================================== */
 .profile-actions{
   display:flex;gap:8px;flex-wrap:wrap;margin-top:14px
 }
@@ -184,12 +221,19 @@ button.full{width:100%}
 .privacy-row:last-child{border:0}
 .privacy-row select{width:120px;padding:8px}
 
-/* ICON BUTTONS */
+/* =====================================================
+   SECTION 7: ICON BUTTONS
+   Purpose: Customize and logout icons.
+
+   SAFE TO EDIT:
+   Icon size and dimensions.
+   CAUTION: Do not remove the SVG elements.
+===================================================== */
 .icon-button{
   width:42px;height:42px;flex-shrink:0;
   display:inline-flex;align-items:center;justify-content:center;
-  background:var(--panel2);color:var(--text);
-  border:1px solid var(--border);border-radius:11px;
+  background:transparent;color:var(--text);
+  border:1px solid transparent;border-radius:11px;
   padding:9px
 }
 .icon-button svg{
@@ -200,11 +244,18 @@ button.full{width:100%}
 .icon-button:active{transform:scale(.96)}
 .icon-button.signout{color:var(--danger)}
 
-/* PROFILE GRID - FIXED FOUR COLUMNS */
-.profile-layout-tools{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;flex-wrap:wrap;margin-bottom:15px
-}
+/* =====================================================
+   SECTION 8: PROFILE GRID AND CARD CUSTOMISATION
+   Purpose: Controls the four-column profile grid.
+
+   SAFE TO EDIT:
+   Card gaps, padding and visual styling.
+
+   CAUTION:
+   The grid is intentionally fixed at four columns.
+   Do not change the grid-template-columns setting
+   unless you want to change the layout behaviour.
+===================================================== */
 .profile-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -272,13 +323,47 @@ button.full{width:100%}
   font-size:18px;font-weight:bold;
   cursor:ew-resize;touch-action:none;user-select:none
 }
-.profile-edit-note{
-  background:var(--panel2);border-radius:10px;
-  padding:11px;font-size:12px;color:var(--muted);
-  margin-bottom:12px;line-height:1.5
+
+/* =====================================================
+   SECTION 9: FIRST-TIME CUSTOMIZE POP-UP
+   Purpose: Shows the card movement instructions once.
+
+   CAUTION:
+   The pop-up is controlled by a localStorage key.
+   Changing that key will make the app treat the user
+   as if they have never seen the instructions.
+===================================================== */
+.tip-overlay{
+  position:fixed;inset:0;z-index:1000;
+  background:#0009;display:flex;
+  align-items:center;justify-content:center;
+  padding:22px
+}
+.tip-popup{
+  width:min(100%,380px);
+  background:var(--panel);color:var(--text);
+  border:1px solid var(--border);
+  border-radius:18px;padding:22px;
+  box-shadow:0 15px 45px #0006;
+  animation:tipAppear .2s ease-out
+}
+.tip-popup h2{margin-bottom:10px}
+.tip-popup p{font-size:13px;margin-bottom:18px}
+.tip-popup .tip-list{
+  padding-left:20px;margin:0 0 20px;
+  color:var(--text);font-size:13px;line-height:1.7
+}
+.tip-popup .primary{width:100%}
+@keyframes tipAppear{
+  from{opacity:0;transform:translateY(10px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
 }
 .empty{color:var(--muted);font-size:13px}
 
+/* =====================================================
+   SECTION 10: MOBILE RESPONSIVE DESIGN
+   Purpose: Adjusts cards and controls for small screens.
+===================================================== */
 @media(max-width:480px){
   .profile-grid{gap:6px}
   .profile-card{padding:7px}
@@ -297,7 +382,10 @@ button.full{width:100%}
 
 <body>
 
-<!-- LOGIN -->
+<!-- =====================================================
+     SECTION 11: LOGIN AND REGISTRATION
+     Purpose: Handles the local device account screen.
+===================================================== -->
 <section id="loginScreen" class="screen">
 <div class="container" style="max-width:420px;padding-top:12vh">
   <div class="panel">
@@ -344,7 +432,10 @@ button.full{width:100%}
 </div>
 </section>
 
-<!-- PROFILE EDITOR -->
+<!-- =====================================================
+     SECTION 12: PROFILE EDITOR
+     Purpose: Collects and updates personal profile details.
+===================================================== -->
 <section id="profileScreen" class="screen">
 <div class="container" style="max-width:600px">
   <button class="secondary back-button" onclick="backFromEditor()">← Back</button>
@@ -407,7 +498,10 @@ button.full{width:100%}
 </div>
 </section>
 
-<!-- MY PROFILE -->
+<!-- =====================================================
+     SECTION 13: MY PROFILE SCREEN
+     Purpose: Displays profile information and settings.
+===================================================== -->
 <section id="publicProfileScreen" class="screen">
 <div class="container">
 
@@ -416,7 +510,6 @@ button.full{width:100%}
     <button class="secondary" onclick="toggleProfileSettings()">⚙ Settings</button>
   </div>
 
-  <!-- PROFILE HEADER -->
   <div class="panel" style="padding:0;overflow:hidden">
     <div class="profile-cover" id="profileCover">
       <button class="profile-cover-edit" onclick="changeCover()">Change cover</button>
@@ -470,9 +563,9 @@ button.full{width:100%}
     </div>
   </div>
 
-  <!-- PROFILE LAYOUT -->
+  <!-- PROFILE SECTION HEADING AND CUSTOMIZE ICON -->
   <div class="panel">
-    <div class="section-heading" style="display:flex;justify-content:space-between;align-items:center">
+    <div class="section-heading">
       <h2>My Profile Sections</h2>
 
       <button class="icon-button" id="layoutButton"
@@ -493,11 +586,8 @@ button.full{width:100%}
       </button>
     </div>
 
-    <div id="layoutTools" class="hidden">
-      <div class="profile-edit-note">
-        The grid is fixed at four columns. Touch and hold the grip handle to move a card. Drag the bottom-right handle to resize it.
-      </div>
-    </div>
+    <!-- Instructions are now shown in a one-time pop-up. -->
+    <div id="layoutTools" class="hidden"></div>
 
     <div id="profileGrid" class="profile-grid"></div>
   </div>
@@ -505,7 +595,10 @@ button.full{width:100%}
 </div>
 </section>
 
-<!-- DASHBOARD -->
+<!-- =====================================================
+     SECTION 14: DASHBOARD
+     Purpose: Main LIFE EXP dashboard.
+===================================================== -->
 <section id="dashboardScreen" class="screen">
 <div class="container">
   <div class="topbar">
@@ -565,7 +658,10 @@ button.full{width:100%}
 </div>
 </section>
 
-<!-- ADD CARD -->
+<!-- =====================================================
+     SECTION 15: ADD DASHBOARD CARD
+     Purpose: Lets users create their own dashboard cards.
+===================================================== -->
 <section id="addCardScreen" class="screen">
 <div class="container" style="max-width:500px">
   <button class="secondary back-button" onclick="showDashboard()">← Back</button>
@@ -588,7 +684,34 @@ button.full{width:100%}
 </div>
 </section>
 
+<!-- =====================================================
+     SECTION 16: CUSTOMIZE INSTRUCTIONS POP-UP
+     Purpose: First-time explanation for profile cards.
+     SAFE TO EDIT: Text inside this pop-up.
+===================================================== -->
+<div id="customizeTip" class="tip-overlay hidden"
+     role="dialog" aria-modal="true"
+     aria-labelledby="customizeTipTitle">
+  <div class="tip-popup">
+    <h2 id="customizeTipTitle">How to customise your profile</h2>
+    <p>Here's how to arrange your profile cards:</p>
+    <ul class="tip-list">
+      <li>The grid is fixed at four columns.</li>
+      <li>Touch and hold the grip handle to move a card.</li>
+      <li>Drag the bottom-right handle to resize it.</li>
+    </ul>
+    <button class="primary" onclick="closeCustomizeTip()">Got It</button>
+  </div>
+</div>
+
 <script>
+/* =====================================================
+   SECTION 17: APP CONFIGURATION AND STORAGE KEYS
+
+   CAUTION:
+   Do not casually rename these keys. They connect the
+   app to information already saved on your device.
+===================================================== */
 const KEY_ACCOUNT="life_exp_account";
 const KEY_PROFILE="life_exp_profile_data";
 const KEY_CARDS="life_exp_custom_cards";
@@ -596,12 +719,21 @@ const KEY_LOGIN="life_exp_logged_in";
 const KEY_THEME="life_exp_theme";
 const KEY_PRIVACY_OPEN="life_exp_privacy_open";
 
+/* New key for the one-time Customize instructions.
+   SAFE TO EDIT: No.
+   Changing this key will cause the pop-up to appear again. */
+const KEY_CUSTOMIZE_TIP_SEEN="life_exp_customize_tip_seen";
+
 let selectedAvatar="male";
 let editorReturn="dashboard";
 let coverColour=0;
 let layoutEditing=false;
 let dragState=null;
 
+/* =====================================================
+   SECTION 18: DEFAULT PROFILE INFORMATION
+   Purpose: Sets initial profile fields and card layout.
+===================================================== */
 const defaultPrivacy={
   name:"Private",headline:"Private",bio:"Private",
   location:"Private",height:"Private",weight:"Private",
@@ -627,6 +759,11 @@ const profileSections={
   achievements:{title:"Achievements",size:2}
 };
 
+/* =====================================================
+   SECTION 19: PROFILE AND CARD DATA STORAGE
+   Purpose: Loads and saves profile information.
+   CAUTION: Keep existing storage structure compatible.
+===================================================== */
 function getProfile(){
   try{
     const saved=JSON.parse(localStorage.getItem(KEY_PROFILE)||"{}");
@@ -662,12 +799,22 @@ function getCards(){
   catch(e){return []}
 }
 
+/* =====================================================
+   SECTION 20: SCREEN NAVIGATION
+   Purpose: Controls movement between app screens.
+===================================================== */
 function showScreen(id){
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   document.getElementById(id).classList.add("active");
   window.scrollTo(0,0);
 }
 
+/* =====================================================
+   SECTION 21: LOGIN AND REGISTRATION
+   Purpose: Local account and PIN handling.
+   CAUTION: This is a device-based login, not online
+   account authentication.
+===================================================== */
 function showRegister(){
   document.getElementById("loginForm").classList.add("hidden");
   document.getElementById("registerForm").classList.remove("hidden");
@@ -741,6 +888,10 @@ function logout(){
   showScreen("loginScreen");
 }
 
+/* =====================================================
+   SECTION 22: PROFILE CREATION AND EDITING
+   Purpose: Loads, edits and saves profile details.
+===================================================== */
 function showProfileSetup(){
   editorReturn="setup";
   document.getElementById("editorTitle").textContent="Create Your Profile";
@@ -822,7 +973,10 @@ function openProfile(){
   showScreen("publicProfileScreen");
 }
 
-/* PROFILE SETTINGS */
+/* =====================================================
+   SECTION 23: PROFILE SETTINGS AND PRIVACY
+   Purpose: Controls settings panels and privacy choices.
+===================================================== */
 function toggleProfileSettings(){
   const panel=document.getElementById("profileSettingsPanel");
   panel.classList.toggle("hidden");
@@ -844,7 +998,15 @@ function restorePrivacyPanel(){
   document.getElementById("privacyToggle").classList.toggle("open",isOpen);
 }
 
-/* PROFILE GRID */
+/* =====================================================
+   SECTION 24: PROFILE CUSTOMIZE BUTTON AND ONE-TIME TIP
+   Purpose: Opens card editing and shows the instructions
+   only once on this device.
+
+   SAFE TO EDIT:
+   The pop-up wording is in SECTION 16 above.
+   CAUTION: Do not remove the localStorage check.
+===================================================== */
 function updateLayoutButton(){
   const button=document.getElementById("layoutButton");
   button.title=layoutEditing?"Finish customizing":"Customize profile layout";
@@ -853,11 +1015,30 @@ function updateLayoutButton(){
 
 function toggleLayoutEditor(){
   layoutEditing=!layoutEditing;
-  document.getElementById("layoutTools").classList.toggle("hidden",!layoutEditing);
+
+  // No instruction text is displayed under the button.
+  document.getElementById("layoutTools").classList.add("hidden");
+
   updateLayoutButton();
   renderProfileGrid();
+
+  // Show instructions only the first time Customize is opened.
+  if(layoutEditing&&localStorage.getItem(KEY_CUSTOMIZE_TIP_SEEN)!=="true"){
+    document.getElementById("customizeTip").classList.remove("hidden");
+  }
 }
 
+function closeCustomizeTip(){
+  document.getElementById("customizeTip").classList.add("hidden");
+
+  // Save the fact that the user has seen the instructions.
+  localStorage.setItem(KEY_CUSTOMIZE_TIP_SEEN,"true");
+}
+
+/* =====================================================
+   SECTION 25: PROFILE CARD MOVEMENT AND RESIZING
+   Purpose: Saves card order and card widths.
+===================================================== */
 function moveProfileCard(key,direction){
   const p=getProfile();
   const order=[...p.cardOrder];
@@ -879,7 +1060,11 @@ function changeCardSize(key,value){
   renderProfileGrid();
 }
 
-/* DRAG TO MOVE */
+/* =====================================================
+   SECTION 26: DRAG TO MOVE PROFILE CARDS
+   Purpose: Handles touch-and-hold card movement.
+   CAUTION: Keep pointer event handling together.
+===================================================== */
 function startCardDrag(event,key,card){
   if(!layoutEditing)return;
   if(event.button!==undefined&&event.button!==0)return;
@@ -983,7 +1168,10 @@ function finishCardPointer(event){
   renderProfileGrid();
 }
 
-/* DRAG TO RESIZE */
+/* =====================================================
+   SECTION 27: DRAG TO RESIZE PROFILE CARDS
+   Purpose: Changes the width of a profile card.
+===================================================== */
 function startCardResize(event,key,card){
   if(!layoutEditing)return;
   event.preventDefault();
@@ -1004,6 +1192,10 @@ function startCardResize(event,key,card){
   document.addEventListener("pointercancel",finishCardPointer);
 }
 
+/* =====================================================
+   SECTION 28: PROFILE CARD DISPLAY
+   Purpose: Builds the profile cards and editing handles.
+===================================================== */
 function makeCardTools(key){
   const tools=document.createElement("div");
   tools.className="profile-card-tools";
@@ -1174,6 +1366,10 @@ function renderPrivacyControls(privacy){
   });
 }
 
+/* =====================================================
+   SECTION 29: PROFILE COVER
+   Purpose: Changes the profile cover background.
+===================================================== */
 function changeCover(){
   const colours=[
     "linear-gradient(120deg,#123c30,#276d50,#162a24)",
@@ -1186,7 +1382,10 @@ function changeCover(){
   document.getElementById("profileCover").style.background=colours[coverColour];
 }
 
-/* DASHBOARD */
+/* =====================================================
+   SECTION 30: DASHBOARD AND THEME
+   Purpose: Loads dashboard details and theme selection.
+===================================================== */
 function showDashboard(){
   const p=getProfile();
 
@@ -1206,6 +1405,10 @@ function loadTheme(){
   document.body.classList.toggle("light",localStorage.getItem(KEY_THEME)==="light");
 }
 
+/* =====================================================
+   SECTION 31: DASHBOARD CARD MANAGEMENT
+   Purpose: Creates, displays and deletes custom cards.
+===================================================== */
 function openSection(name){
   alert(name+" section is ready for development. We can build its features next!");
 }
@@ -1272,6 +1475,13 @@ function renderCustomCards(){
   });
 }
 
+/* =====================================================
+   SECTION 32: APP STARTUP
+   Purpose: Loads the theme and opens the right screen.
+
+   CAUTION:
+   Keep this startup function at the end of the script.
+===================================================== */
 function startApp(){
   loadTheme();
 
