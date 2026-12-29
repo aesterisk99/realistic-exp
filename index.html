@@ -161,6 +161,10 @@ button.full{width:100%}
   justify-content:space-between;gap:10px
 }
 .settings-heading h2{margin:0}
+.settings-actions{
+  display:flex;gap:9px;flex-wrap:wrap;
+  margin-top:15px
+}
 .settings-toggle{
   width:100%;display:flex;align-items:center;
   justify-content:space-between;gap:10px;
@@ -172,9 +176,7 @@ button.full{width:100%}
   transition:transform .2s ease;font-size:17px
 }
 .settings-toggle.open .chevron{transform:rotate(180deg)}
-.privacy-content{
-  padding-top:12px
-}
+.privacy-content{padding-top:12px}
 .privacy-row{
   display:flex;align-items:center;justify-content:space-between;
   gap:10px;padding:10px 0;border-bottom:1px solid var(--border)
@@ -182,17 +184,30 @@ button.full{width:100%}
 .privacy-row:last-child{border:0}
 .privacy-row select{width:120px;padding:8px}
 
-/* PROFILE GRID */
+/* ICON BUTTONS */
+.icon-button{
+  width:42px;height:42px;flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--panel2);color:var(--text);
+  border:1px solid var(--border);border-radius:11px;
+  padding:9px
+}
+.icon-button svg{
+  width:21px;height:21px;display:block;
+  fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round
+}
+.icon-button:active{transform:scale(.96)}
+.icon-button.signout{color:var(--danger)}
+
+/* PROFILE GRID - FIXED FOUR COLUMNS */
 .profile-layout-tools{
   display:flex;align-items:center;justify-content:space-between;
   gap:10px;flex-wrap:wrap;margin-bottom:15px
 }
-.profile-layout-tools select{
-  width:auto;min-width:110px;padding:8px 10px
-}
 .profile-grid{
   display:grid;
-  grid-template-columns:repeat(var(--profile-columns,2),minmax(0,1fr));
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:10px;
   align-items:stretch
 }
@@ -204,14 +219,16 @@ button.full{width:100%}
   touch-action:pan-y
 }
 .profile-card h3{
-  font-size:15px;margin:0 0 10px
+  font-size:15px;margin:0 0 10px;
+  overflow-wrap:anywhere
 }
 .profile-card p{
   font-size:13px;margin:0;overflow-wrap:anywhere;
   white-space:pre-wrap
 }
 .profile-card .stat-value{
-  font-size:22px;font-weight:bold;margin-bottom:4px
+  font-size:22px;font-weight:bold;margin-bottom:4px;
+  overflow-wrap:anywhere
 }
 .profile-card .stat-label{
   font-size:11px;color:var(--muted)
@@ -219,7 +236,8 @@ button.full{width:100%}
 .profile-card .pill{
   display:inline-block;background:var(--panel2);
   padding:6px 9px;border-radius:20px;
-  font-size:11px;margin:3px 3px 3px 0
+  font-size:11px;margin:3px 3px 3px 0;
+  overflow-wrap:anywhere
 }
 .profile-card-tools{
   display:flex;justify-content:space-between;
@@ -234,21 +252,17 @@ button.full{width:100%}
   width:36px;height:32px;border-radius:8px;
   background:var(--panel2);border:1px solid var(--border);
   color:var(--text);font-size:19px;
-  cursor:grab;touch-action:none;
-  user-select:none
+  cursor:grab;touch-action:none;user-select:none
 }
 .drag-handle:active{cursor:grabbing}
 .profile-grid:not(.editing) .profile-card-tools,
 .profile-grid:not(.editing) .resize-handle{display:none}
-.profile-grid.editing .profile-card{
-  border-style:dashed
-}
+.profile-grid.editing .profile-card{border-style:dashed}
 .profile-grid.editing .profile-card.dragging{
   opacity:.35;border:2px dashed var(--accent)
 }
 .profile-grid.editing .profile-card.drop-target{
-  outline:2px solid var(--accent);
-  outline-offset:2px
+  outline:2px solid var(--accent);outline-offset:2px
 }
 .resize-handle{
   position:absolute;right:5px;bottom:5px;
@@ -256,8 +270,7 @@ button.full{width:100%}
   background:var(--accent);color:#092017;
   display:flex;align-items:center;justify-content:center;
   font-size:18px;font-weight:bold;
-  cursor:ew-resize;touch-action:none;
-  user-select:none
+  cursor:ew-resize;touch-action:none;user-select:none
 }
 .profile-edit-note{
   background:var(--panel2);border-radius:10px;
@@ -267,12 +280,17 @@ button.full{width:100%}
 .empty{color:var(--muted);font-size:13px}
 
 @media(max-width:480px){
-  .profile-grid{gap:7px}
-  .profile-card{padding:10px}
-  .profile-card h3{font-size:13px}
-  .profile-card p{font-size:12px}
-  .profile-card .stat-value{font-size:18px}
-  .resize-handle{width:25px;height:25px}
+  .profile-grid{gap:6px}
+  .profile-card{padding:7px}
+  .profile-card h3{font-size:11px;margin-bottom:7px}
+  .profile-card p{font-size:10px}
+  .profile-card .stat-value{font-size:15px}
+  .profile-card .stat-label{font-size:9px}
+  .profile-card .pill{font-size:9px;padding:4px 5px}
+  .profile-card-tools{gap:3px}
+  .profile-card-tools span{font-size:8px}
+  .drag-handle{width:25px;height:27px;font-size:16px}
+  .resize-handle{width:23px;height:23px;font-size:15px}
 }
 </style>
 </head>
@@ -395,7 +413,7 @@ button.full{width:100%}
 
   <div class="topbar">
     <button class="secondary" onclick="showDashboard()">← Dashboard</button>
-    <button class="secondary" onclick="editProfile()">Edit Profile</button>
+    <button class="secondary" onclick="toggleProfileSettings()">⚙ Settings</button>
   </div>
 
   <!-- PROFILE HEADER -->
@@ -415,10 +433,6 @@ button.full{width:100%}
           <p class="profile-location" id="viewLocation"></p>
         </div>
       </div>
-      <div class="profile-actions">
-        <button class="secondary" onclick="editProfile()">Edit Profile</button>
-        <button class="secondary" onclick="toggleProfileSettings()">⚙ Profile Settings</button>
-      </div>
     </div>
   </div>
 
@@ -432,6 +446,10 @@ button.full{width:100%}
     <p class="small" style="margin-top:10px">
       Manage your profile preferences and privacy.
     </p>
+
+    <div class="settings-actions">
+      <button class="secondary" onclick="editProfile()">Edit Profile</button>
+    </div>
 
     <div style="margin-top:15px">
       <button id="privacyToggle" class="settings-toggle"
@@ -452,25 +470,32 @@ button.full{width:100%}
     </div>
   </div>
 
-  <!-- PROFILE LAYOUT CONTROLS -->
+  <!-- PROFILE LAYOUT -->
   <div class="panel">
     <div class="section-heading" style="display:flex;justify-content:space-between;align-items:center">
       <h2>My Profile Sections</h2>
-      <button class="secondary" id="layoutButton" onclick="toggleLayoutEditor()">Customize</button>
+
+      <button class="icon-button" id="layoutButton"
+              onclick="toggleLayoutEditor()"
+              title="Customize profile layout"
+              aria-label="Customize profile layout">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="4" y1="21" x2="4" y2="14"/>
+          <line x1="4" y1="10" x2="4" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12" y2="3"/>
+          <line x1="20" y1="21" x2="20" y2="16"/>
+          <line x1="20" y1="12" x2="20" y2="3"/>
+          <line x1="2" y1="14" x2="6" y2="14"/>
+          <line x1="10" y1="8" x2="14" y2="8"/>
+          <line x1="18" y1="16" x2="22" y2="16"/>
+        </svg>
+      </button>
     </div>
 
     <div id="layoutTools" class="hidden">
       <div class="profile-edit-note">
-        Touch and hold the grip handle to move a card. Drag the bottom-right handle to resize it. You can use up to four columns per row.
-      </div>
-      <div class="profile-layout-tools">
-        <label class="small">Grid columns per row</label>
-        <select id="columnSetting" onchange="changeColumns(this.value)">
-          <option value="1">1 column</option>
-          <option value="2">2 columns</option>
-          <option value="3">3 columns</option>
-          <option value="4">4 columns</option>
-        </select>
+        The grid is fixed at four columns. Touch and hold the grip handle to move a card. Drag the bottom-right handle to resize it.
       </div>
     </div>
 
@@ -491,9 +516,20 @@ button.full{width:100%}
         <small>View profile</small>
       </span>
     </button>
+
     <div class="row">
-      <button class="secondary" onclick="toggleTheme()">◐</button>
-      <button class="danger" onclick="logout()">Logout</button>
+      <button class="secondary" onclick="toggleTheme()" aria-label="Change theme" title="Change theme">◐</button>
+
+      <button class="icon-button signout"
+              onclick="logout()"
+              aria-label="Sign out"
+              title="Sign out">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </button>
     </div>
   </div>
 
@@ -575,7 +611,7 @@ const defaultPrivacy={
 const defaultProfile={
   name:"My Profile",headline:"",bio:"",location:"Malaysia",
   height:"",weight:"",interests:"",goals:"",achievements:"",
-  avatar:"male",columns:2,privacy:{...defaultPrivacy},
+  avatar:"male",columns:4,privacy:{...defaultPrivacy},
   cardOrder:["bio","interests","height","weight","goals","achievements"],
   cardSizes:{
     bio:2,interests:2,height:1,weight:1,goals:2,achievements:2
@@ -594,42 +630,60 @@ const profileSections={
 function getProfile(){
   try{
     const saved=JSON.parse(localStorage.getItem(KEY_PROFILE)||"{}");
+
+    let order=Array.isArray(saved.cardOrder)
+      ?saved.cardOrder.filter(k=>profileSections[k])
+      :[...defaultProfile.cardOrder];
+
+    Object.keys(profileSections).forEach(key=>{
+      if(!order.includes(key))order.push(key);
+    });
+
     return {
       ...defaultProfile,
       ...saved,
+      columns:4,
       privacy:{...defaultPrivacy,...(saved.privacy||{})},
-      cardOrder:Array.isArray(saved.cardOrder)
-        ?saved.cardOrder.filter(k=>profileSections[k])
-        :[...defaultProfile.cardOrder],
+      cardOrder:order,
       cardSizes:{...defaultProfile.cardSizes,...(saved.cardSizes||{})}
     };
-  }catch(e){return {...defaultProfile}}
+  }catch(e){
+    return {...defaultProfile,privacy:{...defaultPrivacy}};
+  }
 }
+
 function saveProfileData(p){
+  p.columns=4;
   localStorage.setItem(KEY_PROFILE,JSON.stringify(p));
 }
+
 function getCards(){
   try{return JSON.parse(localStorage.getItem(KEY_CARDS)||"[]")}
   catch(e){return []}
 }
+
 function showScreen(id){
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   document.getElementById(id).classList.add("active");
   window.scrollTo(0,0);
 }
+
 function showRegister(){
   document.getElementById("loginForm").classList.add("hidden");
   document.getElementById("registerForm").classList.remove("hidden");
   message("");
 }
+
 function showLogin(){
   document.getElementById("registerForm").classList.add("hidden");
   document.getElementById("loginForm").classList.remove("hidden");
   message("");
 }
+
 function message(text){
   document.getElementById("authMessage").textContent=text;
 }
+
 async function hashPin(pin){
   if(window.crypto&&crypto.subtle){
     const data=new TextEncoder().encode(pin);
@@ -639,6 +693,7 @@ async function hashPin(pin){
   }
   return "plain:"+pin;
 }
+
 async function register(){
   const username=document.getElementById("newUsername").value.trim();
   const pin=document.getElementById("newPin").value;
@@ -655,8 +710,15 @@ async function register(){
   localStorage.setItem(KEY_LOGIN,"true");
   showProfileSetup();
 }
+
 async function login(){
-  const account=JSON.parse(localStorage.getItem(KEY_ACCOUNT)||"null");
+  let account;
+  try{
+    account=JSON.parse(localStorage.getItem(KEY_ACCOUNT)||"null");
+  }catch(e){
+    return message("Account data could not be read.");
+  }
+
   if(!account)return message("No account found. Please create an account.");
 
   const username=document.getElementById("loginUsername").value.trim();
@@ -670,6 +732,7 @@ async function login(){
   if(!localStorage.getItem(KEY_PROFILE))showProfileSetup();
   else showDashboard();
 }
+
 function logout(){
   localStorage.removeItem(KEY_LOGIN);
   document.getElementById("loginUsername").value="";
@@ -677,18 +740,21 @@ function logout(){
   showLogin();
   showScreen("loginScreen");
 }
+
 function showProfileSetup(){
   editorReturn="setup";
   document.getElementById("editorTitle").textContent="Create Your Profile";
   loadEditor();
   showScreen("profileScreen");
 }
+
 function editProfile(){
   editorReturn="profile";
   document.getElementById("editorTitle").textContent="Edit Your Profile";
   loadEditor();
   showScreen("profileScreen");
 }
+
 function loadEditor(){
   const p=getProfile();
   selectedAvatar=p.avatar||"male";
@@ -704,16 +770,20 @@ function loadEditor(){
   document.getElementById("profileAchievements").value=p.achievements||"";
   updateAvatarChoices();
 }
+
 function chooseAvatar(value){
   selectedAvatar=value;
   updateAvatarChoices();
 }
+
 function updateAvatarChoices(){
   document.getElementById("maleChoice").classList.toggle("selected",selectedAvatar==="male");
   document.getElementById("femaleChoice").classList.toggle("selected",selectedAvatar==="female");
 }
+
 function saveProfile(){
   const old=getProfile();
+
   const p={
     ...old,
     name:document.getElementById("profileName").value.trim()||"My Profile",
@@ -725,23 +795,29 @@ function saveProfile(){
     interests:document.getElementById("profileInterests").value.trim(),
     goals:document.getElementById("profileGoals").value.trim(),
     achievements:document.getElementById("profileAchievements").value.trim(),
-    avatar:selectedAvatar
+    avatar:selectedAvatar,
+    columns:4
   };
+
   saveProfileData(p);
+
   if(editorReturn==="setup")showDashboard();
   else openProfile();
 }
+
 function backFromEditor(){
   if(editorReturn==="setup")logout();
   else openProfile();
 }
+
 function avatarEmoji(value){
   return value==="female"?"👩🏻":"👨🏻";
 }
+
 function openProfile(){
   layoutEditing=false;
   document.getElementById("layoutTools").classList.add("hidden");
-  document.getElementById("layoutButton").textContent="Customize";
+  updateLayoutButton();
   renderProfile();
   showScreen("publicProfileScreen");
 }
@@ -751,6 +827,7 @@ function toggleProfileSettings(){
   const panel=document.getElementById("profileSettingsPanel");
   panel.classList.toggle("hidden");
 }
+
 function togglePrivacyPanel(){
   const content=document.getElementById("privacyContent");
   const button=document.getElementById("privacyToggle");
@@ -760,6 +837,7 @@ function togglePrivacyPanel(){
   button.classList.toggle("open",opening);
   localStorage.setItem(KEY_PRIVACY_OPEN,opening?"true":"false");
 }
+
 function restorePrivacyPanel(){
   const isOpen=localStorage.getItem(KEY_PRIVACY_OPEN)==="true";
   document.getElementById("privacyContent").classList.toggle("hidden",!isOpen);
@@ -767,19 +845,19 @@ function restorePrivacyPanel(){
 }
 
 /* PROFILE GRID */
+function updateLayoutButton(){
+  const button=document.getElementById("layoutButton");
+  button.title=layoutEditing?"Finish customizing":"Customize profile layout";
+  button.setAttribute("aria-label",button.title);
+}
+
 function toggleLayoutEditor(){
   layoutEditing=!layoutEditing;
   document.getElementById("layoutTools").classList.toggle("hidden",!layoutEditing);
-  document.getElementById("layoutButton").textContent=
-    layoutEditing?"Done":"Customize";
+  updateLayoutButton();
   renderProfileGrid();
 }
-function changeColumns(value){
-  const p=getProfile();
-  p.columns=Math.max(1,Math.min(4,Number(value)||2));
-  saveProfileData(p);
-  renderProfileGrid();
-}
+
 function moveProfileCard(key,direction){
   const p=getProfile();
   const order=[...p.cardOrder];
@@ -793,6 +871,7 @@ function moveProfileCard(key,direction){
   saveProfileData(p);
   renderProfileGrid();
 }
+
 function changeCardSize(key,value){
   const p=getProfile();
   p.cardSizes[key]=Math.max(1,Math.min(4,Number(value)||1));
@@ -822,6 +901,7 @@ function startCardDrag(event,key,card){
   document.addEventListener("pointerup",finishCardPointer);
   document.addEventListener("pointercancel",finishCardPointer);
 }
+
 function handleCardPointerMove(event){
   if(!dragState)return;
 
@@ -846,17 +926,18 @@ function handleCardPointerMove(event){
 
   if(dragState.type==="resize"){
     const grid=document.getElementById("profileGrid");
-    const columns=Number(getProfile().columns)||2;
+    const columns=4;
     const gap=parseFloat(getComputedStyle(grid).columnGap)||10;
     const cellWidth=(grid.clientWidth-gap*(columns-1))/columns;
     const delta=event.clientX-dragState.startX;
     const change=Math.round(delta/(cellWidth+gap));
-    const next=Math.max(1,Math.min(columns,dragState.startSize+change));
+    const next=Math.max(1,Math.min(4,dragState.startSize+change));
 
     dragState.card.style.gridColumn="span "+next;
     dragState.card.dataset.previewSize=next;
   }
 }
+
 function finishCardPointer(event){
   if(!dragState)return;
 
@@ -894,6 +975,7 @@ function finishCardPointer(event){
   }
 
   dragState=null;
+
   document.removeEventListener("pointermove",handleCardPointerMove);
   document.removeEventListener("pointerup",finishCardPointer);
   document.removeEventListener("pointercancel",finishCardPointer);
@@ -908,14 +990,13 @@ function startCardResize(event,key,card){
   event.stopPropagation();
 
   const p=getProfile();
-  const columns=Math.max(1,Math.min(4,Number(p.columns)||2));
 
   dragState={
     type:"resize",
     key,
     card,
     startX:event.clientX,
-    startSize:Math.min(columns,Math.max(1,Number(p.cardSizes[key])||1))
+    startSize:Math.min(4,Math.max(1,Number(p.cardSizes[key])||1))
   };
 
   document.addEventListener("pointermove",handleCardPointerMove);
@@ -937,6 +1018,7 @@ function makeCardTools(key){
   grip.textContent="⠿";
   grip.title="Touch and hold to move";
   grip.setAttribute("aria-label","Drag to move card");
+
   grip.addEventListener("pointerdown",event=>{
     startCardDrag(event,key,tools.closest(".profile-card"));
   });
@@ -944,15 +1026,13 @@ function makeCardTools(key){
   tools.appendChild(grip);
   return tools;
 }
+
 function renderProfileGrid(){
   const p=getProfile();
   const grid=document.getElementById("profileGrid");
-  const columns=Math.max(1,Math.min(4,Number(p.columns)||2));
 
-  grid.style.setProperty("--profile-columns",columns);
+  grid.style.setProperty("--profile-columns",4);
   grid.classList.toggle("editing",layoutEditing);
-
-  document.getElementById("columnSetting").value=columns;
   grid.innerHTML="";
 
   const order=p.cardOrder||defaultProfile.cardOrder;
@@ -962,7 +1042,7 @@ function renderProfileGrid(){
     if(!section)return;
 
     const privacy=p.privacy[key]||"Private";
-    const size=Math.min(columns,Math.max(1,Number(p.cardSizes[key])||section.size));
+    const size=Math.min(4,Math.max(1,Number(p.cardSizes[key])||section.size));
 
     const card=document.createElement("div");
     card.className="profile-card";
@@ -983,17 +1063,21 @@ function renderProfileGrid(){
       content.textContent="This section is private.";
     }else if(key==="height"||key==="weight"){
       content=document.createElement("div");
+
       const value=document.createElement("div");
       value.className="stat-value";
       const unit=key==="height"?" cm":" kg";
       const number=p[key];
       value.textContent=number?number+unit:"—";
+
       const label=document.createElement("div");
       label.className="stat-label";
       label.textContent=key==="height"?"Your height":"Your weight";
+
       content.append(value,label);
     }else if(key==="interests"){
       content=document.createElement("div");
+
       if(p.interests){
         p.interests.split(",").map(x=>x.trim()).filter(Boolean).forEach(item=>{
           const pill=document.createElement("span");
@@ -1021,9 +1105,11 @@ function renderProfileGrid(){
       resize.textContent="↔";
       resize.title="Drag to resize";
       resize.setAttribute("aria-label","Drag to resize card");
+
       resize.addEventListener("pointerdown",event=>{
         startCardResize(event,key,card);
       });
+
       card.appendChild(resize);
     }
 
@@ -1047,6 +1133,7 @@ function renderProfile(){
   renderPrivacyControls(privacy);
   restorePrivacyPanel();
 }
+
 function renderPrivacyControls(privacy){
   const labels={
     name:"Name",headline:"Headline",location:"Location",
@@ -1065,6 +1152,7 @@ function renderPrivacyControls(privacy){
     label.textContent=labels[key];
 
     const select=document.createElement("select");
+
     ["Private","Public"].forEach(option=>{
       const opt=document.createElement("option");
       opt.value=option;
@@ -1073,6 +1161,7 @@ function renderPrivacyControls(privacy){
     });
 
     select.value=privacy[key]||"Private";
+
     select.addEventListener("change",()=>{
       const p=getProfile();
       p.privacy={...defaultPrivacy,...(p.privacy||{}),[key]:select.value};
@@ -1084,6 +1173,7 @@ function renderPrivacyControls(privacy){
     host.appendChild(row);
   });
 }
+
 function changeCover(){
   const colours=[
     "linear-gradient(120deg,#123c30,#276d50,#162a24)",
@@ -1091,6 +1181,7 @@ function changeCover(){
     "linear-gradient(120deg,#49304b,#79516d,#2c2639)",
     "linear-gradient(120deg,#594126,#967343,#29251d)"
   ];
+
   coverColour=(coverColour+1)%colours.length;
   document.getElementById("profileCover").style.background=colours[coverColour];
 }
@@ -1098,27 +1189,34 @@ function changeCover(){
 /* DASHBOARD */
 function showDashboard(){
   const p=getProfile();
+
   document.getElementById("dashName").textContent=p.name||"My Profile";
   document.getElementById("dashAvatar").textContent=avatarEmoji(p.avatar);
+
   renderCustomCards();
   showScreen("dashboardScreen");
 }
+
 function toggleTheme(){
   const light=document.body.classList.toggle("light");
   localStorage.setItem(KEY_THEME,light?"light":"dark");
 }
+
 function loadTheme(){
   document.body.classList.toggle("light",localStorage.getItem(KEY_THEME)==="light");
 }
+
 function openSection(name){
   alert(name+" section is ready for development. We can build its features next!");
 }
+
 function openAddCard(){
   document.getElementById("cardIcon").value="";
   document.getElementById("cardTitle").value="";
   document.getElementById("cardDescription").value="";
   showScreen("addCardScreen");
 }
+
 function addCustomCard(){
   const icon=document.getElementById("cardIcon").value.trim()||"⭐";
   const title=document.getElementById("cardTitle").value.trim();
@@ -1128,15 +1226,19 @@ function addCustomCard(){
 
   const cards=getCards();
   cards.push({id:Date.now(),icon,title,description});
+
   localStorage.setItem(KEY_CARDS,JSON.stringify(cards));
   showDashboard();
 }
+
 function deleteCustomCard(id){
   if(!confirm("Delete this card?"))return;
+
   const cards=getCards().filter(card=>card.id!==id);
   localStorage.setItem(KEY_CARDS,JSON.stringify(cards));
   renderCustomCards();
 }
+
 function renderCustomCards(){
   const host=document.getElementById("customCards");
   host.innerHTML="";
@@ -1158,6 +1260,7 @@ function renderCustomCards(){
     const remove=document.createElement("button");
     remove.className="delete-card";
     remove.textContent="Delete";
+
     remove.addEventListener("click",event=>{
       event.stopPropagation();
       deleteCustomCard(card.id);
@@ -1168,8 +1271,10 @@ function renderCustomCards(){
     host.appendChild(wrapper);
   });
 }
+
 function startApp(){
   loadTheme();
+
   const loggedIn=localStorage.getItem(KEY_LOGIN)==="true";
 
   if(loggedIn){
@@ -1180,6 +1285,7 @@ function startApp(){
     showScreen("loginScreen");
   }
 }
+
 startApp();
 </script>
 </body>
